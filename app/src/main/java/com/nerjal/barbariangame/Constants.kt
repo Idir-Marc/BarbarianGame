@@ -1,0 +1,13 @@
+package com.nerjal.barbariangame
+
+// --- user preferences keys ---
+const val PREF_FILE_NAME = "barbarian"
+const val PREF_LOGGED_IN = "loggedIn"
+const val PREF_DEV_MODE = "devMode"
+const val PREF_API_BASE = "apiUrlBase"
+const val PREF_API_SUFFIX = "apiSuffix"
+const val PREF_TOKEN = "apiToken"
+
+// --- api-related constants ---
+const val DEFAULT_API_BASE="https://vps.vautard.fr/barbarians/ws/"
+const val DEFAULT_API_SUFFIX = ".php"

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">Barbarian Game</string>
+    <string name="login">Login</string>
+</resources>
