@@ -6,36 +6,22 @@ import retrofit2.http.*
 @Suppress("unused")
 interface ApiService {
     @GET("avatars")
-    suspend fun getAvatars(
-        @Header("Authorization") token: String,
-    ): List<Avatar>
+    suspend fun getAvatars(): List<Avatar>
 
     @GET("my_fights")
-    suspend fun getMyFights(
-        @Header("Authorization") token: String,
-    ): List<Fight>
+    suspend fun getMyFights(): List<Fight>
 
     @GET("get_fight")
-    suspend fun getFight(
-        @Header("Authorization") token: String,
-        @Query("id") id: Int
-    ): Fight
+    suspend fun getFight(@Query("id") id: Int): Fight
 
     @GET("get_barbarian")
-    suspend fun getBarbarian(
-        @Header("Authorization") token: String,
-        @Query("id") id: Int
-    ): Barbarian
+    suspend fun getBarbarian(@Query("id") id: Int): Barbarian
 
     @GET("get_my_barbarian")
-    suspend fun getMyBarbarian(
-        @Header("Authorization") token: String,
-    ): Barbarian
+    suspend fun getMyBarbarian(): Barbarian
 
     @GET("leaderboard")
-    suspend fun getLeaderboard(
-        @Header("Authorization") token: String,
-    ): List<Barbarian>
+    suspend fun getLeaderboard(): List<Barbarian>
 
     @FormUrlEncoded
     @POST("register")
