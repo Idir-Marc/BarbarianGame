@@ -7,6 +7,10 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Response
 import retrofit2.Retrofit
+import java.io.File
+import java.io.FileWriter
+import java.io.InputStreamReader
+import java.net.URL
 
 object Utils {
     lateinit var retrofitService : ApiService
@@ -65,6 +69,23 @@ object Utils {
                 .url("$oldUrl$apiUriSuffix")
                 .build()
             return chain.proceed(request)
+        }
+    }
+}
+
+fun downloadToCache(uri: String, cacheDir: File, id: Int, token: String?) {
+    val connection = URL(uri).openConnection()
+    if (token != null) connection.addRequestProperty("Authorization", "Bearer $token")
+    connection.connect()
+    val cacheFile = File(cacheDir, "avatar_${id}.png")
+    FileWriter(cacheFile, false).use { stream ->
+        InputStreamReader(connection.getInputStream()).use { input->
+            val buf = CharArray(4096)
+            do {
+                val s = input.read(buf)
+                if (s <= 0) break
+                stream.write(buf, 0, s)
+            } while (true)
         }
     }
 }

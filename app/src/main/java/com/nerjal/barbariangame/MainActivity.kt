@@ -11,7 +11,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.lifecycleScope
 import com.nerjal.barbariangame.ui.theme.BarbarianGameTheme
+import kotlinx.coroutines.launch
+import java.io.File
 
 class MainActivity : ComponentActivity() {
     var isLoggedIn: Boolean? = null
@@ -36,6 +39,16 @@ class MainActivity : ComponentActivity() {
 
     private fun updateAvatarCache() {
         if (!(isLoggedIn?:false)) return
+        lifecycleScope.launch {
+            val dir = baseContext.cacheDir
+            Utils.retrofitService.getAvatars().forEach { avatar ->
+                if (!File(dir, "avatar_${avatar.id}.png").exists()) {
+                    // only download file if it doesn't exist locally
+                    // we could also use a history of when avatars were last downloaded, to update them if changed
+                    downloadToCache(avatar.uri, baseContext.cacheDir, avatar.id, Utils.apiToken)
+                }
+            }
+        }
     }
 
     fun loadPreferences() {
