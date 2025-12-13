@@ -41,7 +41,12 @@ class MainActivity : ComponentActivity() {
         if (!(isLoggedIn?:false)) return
         lifecycleScope.launch {
             val dir = baseContext.cacheDir
-            Utils.retrofitService.getAvatars().forEach { avatar ->
+            val response = Utils.retrofitService.getAvatars()
+            if (!response.isSuccessful) {
+                clearToken()
+                return@launch
+            }
+            response.body()?.forEach { avatar ->
                 if (!File(dir, "avatar_${avatar.id}.png").exists()) {
                     // only download file if it doesn't exist locally
                     // we could also use a history of when avatars were last downloaded, to update them if changed
@@ -49,6 +54,15 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    private fun clearToken() {
+        isLoggedIn = false
+        Utils.apiToken = null
+        val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
+        val editor = preferences.edit()
+        editor.putBoolean(PREF_LOGGED_IN, false)
+        editor.remove(PREF_TOKEN)
     }
 
     fun loadPreferences() {

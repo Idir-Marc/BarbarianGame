@@ -6,7 +6,7 @@ import retrofit2.http.*
 @Suppress("unused")
 interface ApiService {
     @GET("avatars")
-    suspend fun getAvatars(): List<Avatar>
+    suspend fun getAvatars(): Response<List<Avatar>>
 
     @GET("my_fights")
     suspend fun getMyFights(): List<Fight>
