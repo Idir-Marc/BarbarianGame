@@ -13,9 +13,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
+import androidx.work.Constraints
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequest
+import androidx.work.WorkManager
 import com.nerjal.barbariangame.ui.theme.BarbarianGameTheme
 import kotlinx.coroutines.launch
 import java.io.File
+import java.util.concurrent.TimeUnit
 
 class MainActivity : ComponentActivity() {
     var isLoggedIn: Boolean? = null
@@ -34,6 +39,21 @@ class MainActivity : ComponentActivity() {
                     )
                 }
             }
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (isLoggedIn == true) {
+            WorkManager.getInstance(this)
+                .enqueueUniquePeriodicWork(
+                    WORK_NAME, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
+                    PeriodicWorkRequest.Builder(BackgroundPeriodicWorker::class.java, 1, TimeUnit.HOURS)
+                        .setConstraints(
+                            Constraints.Builder().setRequiresBatteryNotLow(true).build()
+                        ) // avoid consuming battery power for a game
+                        .build()
+                )
         }
     }
 

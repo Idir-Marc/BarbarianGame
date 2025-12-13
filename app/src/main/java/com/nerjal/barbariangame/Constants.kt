@@ -11,3 +11,6 @@ const val PREF_TOKEN = "apiToken"
 // --- api-related constants ---
 const val DEFAULT_API_BASE="https://vps.vautard.fr/barbarians/ws/"
 const val DEFAULT_API_SUFFIX = ".php"
+
+// --- background service
+const val WORK_NAME = "barbarianGameService"
