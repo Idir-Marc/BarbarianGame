@@ -1,5 +1,7 @@
 package com.nerjal.barbariangame
 
+const val APP_NAME = "barbarian game"
+
 // --- user preferences keys ---
 const val PREF_FILE_NAME = "barbarian"
 const val PREF_LOGGED_IN = "loggedIn"

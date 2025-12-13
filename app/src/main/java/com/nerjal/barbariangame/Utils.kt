@@ -1,7 +1,12 @@
 package com.nerjal.barbariangame
 
+import android.Manifest
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
+import android.content.pm.PackageManager
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.encodeToString
@@ -88,6 +93,29 @@ object Utils {
             .client(client)
             .build()
         retrofitService = retrofit.create(ApiService::class.java)
+    }
+
+    fun createOrUpdateNotification(appContext: Context, name: String, levelUp: Int?, expUp: Int?, battles: Int) {
+        val str = (if (levelUp != null )
+                appContext.getString(R.string.passive_notification_with_level, name, battles, levelUp)
+            else if (expUp != null)
+                appContext.getString(R.string.passive_notification_no_level, name, battles, expUp)
+            else
+                appContext.getString(R.string.passive_notification_no_exp, name, battles))
+        val builder = NotificationCompat.Builder(appContext, APP_NAME)
+            .setSmallIcon(R.drawable.wood_club)
+            .setContentTitle(appContext.getString(R.string.app_name))
+            .setContentText(str)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setAutoCancel(true)
+        with (NotificationManagerCompat.from(appContext)) {
+            if (ActivityCompat.checkSelfPermission(appContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                return@with
+            }
+            // we shouldn't need any different notification ID ; will automatically replace any existing notification
+            notify(0, builder.build())
+        }
     }
 
     class UserAgentInterceptor : Interceptor {
