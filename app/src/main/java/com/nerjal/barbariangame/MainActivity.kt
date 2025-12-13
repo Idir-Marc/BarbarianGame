@@ -1,6 +1,7 @@
 package com.nerjal.barbariangame
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -53,6 +54,18 @@ class MainActivity : ComponentActivity() {
                     downloadToCache(avatar.uri, baseContext.cacheDir, avatar.id, Utils.apiToken)
                 }
             }
+        }
+    }
+
+    private fun logout() {
+        if (!(isLoggedIn?:false)) return
+        lifecycleScope.launch {
+            val response = Utils.retrofitService.logout()
+            if (!response.isSuccessful) {
+                //TODO logout failure notification
+                Log.e("barbarian_game_logout", "Unable to log out: ${response.message()}")
+            }
+            clearToken()
         }
     }
 
