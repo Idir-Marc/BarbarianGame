@@ -1,5 +1,7 @@
 package com.nerjal.barbariangame
 
+import android.content.Context
+import android.content.Context.MODE_PRIVATE
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
@@ -17,6 +19,40 @@ object Utils {
     lateinit var apiUriSuffix : String
     lateinit var apiUserAgent : String
     var apiToken: String? = null
+    private var initialized: Boolean = false
+
+    fun load(appContext: Context) {
+        if (initialized) return
+        val preferences = appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
+        val editor = preferences.edit()
+        val apiBase: String
+        if (!preferences.contains(PREF_LOGGED_IN)) {
+            editor.putBoolean(PREF_LOGGED_IN, false)
+        }
+        if (!preferences.contains(PREF_DEV_MODE)) {
+            editor.putBoolean(PREF_DEV_MODE, false)
+        }
+        if (!preferences.contains(PREF_API_BASE)) {
+            editor.putString(PREF_API_BASE, DEFAULT_API_BASE)
+            apiBase = DEFAULT_API_BASE
+        } else {
+            apiBase = preferences.getString(PREF_API_BASE, null)?:DEFAULT_API_BASE
+        }
+        if (!preferences.contains(PREF_API_SUFFIX)) {
+            editor.putString(PREF_API_SUFFIX, DEFAULT_API_SUFFIX)
+            apiUriSuffix = DEFAULT_API_SUFFIX
+        } else {
+            apiUriSuffix = preferences.getString(PREF_API_SUFFIX, null)?:DEFAULT_API_SUFFIX
+        }
+        if (!preferences.getBoolean(PREF_LOGGED_IN, false) && preferences.contains(PREF_TOKEN)) {
+            editor.remove(PREF_TOKEN)
+        } else {
+            val token = preferences.getString(PREF_TOKEN, null)
+            token?.also { apiToken = it }
+        }
+        registerRetrofit(apiBase)
+        initialized = true
+    }
 
     fun registerRetrofit(apiUriBase: String) {
         val client = OkHttpClient.Builder()

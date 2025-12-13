@@ -22,9 +22,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        loadPreferences()
-        val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        isLoggedIn = preferences.getBoolean("loggedIn", false)
+        Utils.load(this)
+        isLoggedIn = Utils.apiToken != null
         enableEdgeToEdge()
         setContent {
             BarbarianGameTheme {
@@ -76,37 +75,6 @@ class MainActivity : ComponentActivity() {
         val editor = preferences.edit()
         editor.putBoolean(PREF_LOGGED_IN, false)
         editor.remove(PREF_TOKEN)
-    }
-
-    fun loadPreferences() {
-        val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        val editor = preferences.edit()
-        val apiBase: String
-        if (!preferences.contains(PREF_LOGGED_IN)) {
-            editor.putBoolean(PREF_LOGGED_IN, false)
-        }
-        if (!preferences.contains(PREF_DEV_MODE)) {
-            editor.putBoolean(PREF_DEV_MODE, false)
-        }
-        if (!preferences.contains(PREF_API_BASE)) {
-            editor.putString(PREF_API_BASE, DEFAULT_API_BASE)
-            apiBase = DEFAULT_API_BASE
-        } else {
-            apiBase = preferences.getString(PREF_API_BASE, null)?:DEFAULT_API_BASE
-        }
-        if (!preferences.contains(PREF_API_SUFFIX)) {
-            editor.putString(PREF_API_SUFFIX, DEFAULT_API_SUFFIX)
-            Utils.apiUriSuffix = DEFAULT_API_SUFFIX
-        } else {
-            Utils.apiUriSuffix = preferences.getString(PREF_API_SUFFIX, null)?:DEFAULT_API_SUFFIX
-        }
-        if (!preferences.getBoolean(PREF_LOGGED_IN, false) && preferences.contains(PREF_TOKEN)) {
-            editor.remove(PREF_TOKEN)
-        } else {
-            val token = preferences.getString(PREF_TOKEN, null)
-            token?.also { Utils.apiToken = it }
-        }
-        Utils.registerRetrofit(apiBase)
     }
 
     fun login(token: String) {
