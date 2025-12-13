@@ -23,6 +23,8 @@ object Utils {
     var profile: UserProfile? = null
     private var initialized: Boolean = false
 
+    fun isLoggedIn() = apiToken != null
+
     fun load(appContext: Context) {
         if (initialized) return
         val preferences = appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)

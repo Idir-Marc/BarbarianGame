@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
         WorkManager.getInstance(this)
             .cancelUniqueWork(WORK_NAME)
         Utils.load(this)
-        isLoggedIn = Utils.apiToken != null
+        isLoggedIn = Utils.isLoggedIn()
         enableEdgeToEdge()
         setContent {
             BarbarianGameTheme {
