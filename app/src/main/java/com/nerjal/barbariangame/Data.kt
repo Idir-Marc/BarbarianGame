@@ -64,3 +64,14 @@ data class FightOutcome(
     val opponent: Barbarian, @SerialName("winner_id") val winnerId: Int,
     @SerialName("exp_gain") val expGain: Int, val log: FightLog
 )
+
+@Serializable
+data class UserProfile(
+    val barbarianName: String?,
+    val username: String,
+    val pwd: String,
+    var level: Int,
+    var exp: Int,
+    var lastKnownFight: Int,
+    var lastKnownFightTime: Long
+)

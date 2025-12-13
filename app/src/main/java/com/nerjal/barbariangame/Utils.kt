@@ -3,6 +3,7 @@ package com.nerjal.barbariangame
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -19,6 +20,7 @@ object Utils {
     lateinit var apiUriSuffix : String
     lateinit var apiUserAgent : String
     var apiToken: String? = null
+    var profile: UserProfile? = null
     private var initialized: Boolean = false
 
     fun load(appContext: Context) {
@@ -49,10 +51,18 @@ object Utils {
         } else {
             val token = preferences.getString(PREF_TOKEN, null)
             token?.also { apiToken = it }
+            val profileJson = preferences.getString(PREF_PROFILE, null)
+            profileJson?.also { profile = Json.decodeFromString(it) }
         }
         editor.apply()
         registerRetrofit(apiBase)
         initialized = true
+    }
+
+    fun updateProfile(appContext: Context) {
+        appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
+            putString(PREF_PROFILE, Json.encodeToString(profile))
+        }
     }
 
     fun registerRetrofit(apiUriBase: String) {
