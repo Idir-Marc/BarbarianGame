@@ -50,6 +50,7 @@ object Utils {
             val token = preferences.getString(PREF_TOKEN, null)
             token?.also { apiToken = it }
         }
+        editor.apply()
         registerRetrofit(apiBase)
         initialized = true
     }

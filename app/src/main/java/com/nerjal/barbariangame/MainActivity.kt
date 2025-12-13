@@ -21,6 +21,7 @@ import com.nerjal.barbariangame.ui.theme.BarbarianGameTheme
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.concurrent.TimeUnit
+import androidx.core.content.edit
 
 class MainActivity : ComponentActivity() {
     var isLoggedIn: Boolean? = null
@@ -94,17 +95,18 @@ class MainActivity : ComponentActivity() {
         isLoggedIn = false
         Utils.apiToken = null
         val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        val editor = preferences.edit()
-        editor.putBoolean(PREF_LOGGED_IN, false)
-        editor.remove(PREF_TOKEN)
+        preferences.edit {
+            putBoolean(PREF_LOGGED_IN, false)
+            remove(PREF_TOKEN)
+        }
     }
 
     fun login(token: String) {
         val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        val editor = preferences.edit()
-        editor.putString(PREF_TOKEN, token)
-        editor.putBoolean(PREF_LOGGED_IN, true)
-        Utils.apiToken = token
+        preferences.edit {
+            putString(PREF_TOKEN, token)
+            putBoolean(PREF_LOGGED_IN, true)
+        }
     }
 }
 
