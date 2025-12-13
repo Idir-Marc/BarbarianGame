@@ -9,19 +9,19 @@ interface ApiService {
     suspend fun getAvatars(): Response<List<Avatar>>
 
     @GET("my_fights")
-    suspend fun getMyFights(): List<Fight>
+    suspend fun getMyFights(): Response<List<Fight>>
 
     @GET("get_fight")
-    suspend fun getFight(@Query("id") id: Int): Fight
+    suspend fun getFight(@Query("id") id: Int): Response<Fight>
 
     @GET("get_barbarian")
-    suspend fun getBarbarian(@Query("id") id: Int): Barbarian
+    suspend fun getBarbarian(@Query("id") id: Int): Response<Barbarian>
 
     @GET("get_my_barbarian")
-    suspend fun getMyBarbarian(): Barbarian
+    suspend fun getMyBarbarian(): Response<Barbarian>
 
     @GET("leaderboard")
-    suspend fun getLeaderboard(): List<Barbarian>
+    suspend fun getLeaderboard(): Response<List<Barbarian>>
 
     @FormUrlEncoded
     @POST("register")
@@ -30,7 +30,7 @@ interface ApiService {
 
     @FormUrlEncoded
     @POST("login")
-    suspend fun login(@Field("username") username: String, @Field("password") password: String): TokenHolder
+    suspend fun login(@Field("username") username: String, @Field("password") password: String): Response<TokenHolder>
 
     @POST
     suspend fun logout(): Response<Any>
@@ -46,5 +46,5 @@ interface ApiService {
         @Field("accuracy") accuracy: Int, @Field("evasion") evasion: Int): Response<Any>
 
     @POST("fight")
-    suspend fun fight(): FightOutcome
+    suspend fun fight(): Response<FightOutcome>
 }
