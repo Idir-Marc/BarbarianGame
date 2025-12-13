@@ -93,12 +93,7 @@ class MainActivity : ComponentActivity() {
 
     private fun clearToken() {
         isLoggedIn = false
-        Utils.apiToken = null
-        val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        preferences.edit {
-            putBoolean(PREF_LOGGED_IN, false)
-            remove(PREF_TOKEN)
-        }
+        Utils.invalidateToken(this)
     }
 
     fun login(token: String) {

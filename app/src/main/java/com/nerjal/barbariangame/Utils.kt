@@ -2,6 +2,7 @@ package com.nerjal.barbariangame
 
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
+import androidx.core.content.edit
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -64,6 +65,14 @@ object Utils {
     fun updateProfile(appContext: Context) {
         appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
             putString(PREF_PROFILE, Json.encodeToString(profile))
+        }
+    }
+
+    fun invalidateToken(appContext: Context) {
+        apiToken = null
+        appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
+            putBoolean(PREF_LOGGED_IN, false)
+            remove(PREF_TOKEN)
         }
     }
 
