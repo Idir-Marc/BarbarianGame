@@ -13,6 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
+import com.nerjal.barbariangame.ui.screens.MainScreen
+import com.nerjal.barbariangame.ui.screens.home.HomeScreen
+import com.nerjal.barbariangame.ui.screens.login.LoginScreen
 import com.nerjal.barbariangame.ui.theme.BarbarianGameTheme
 import kotlinx.coroutines.launch
 import java.io.File
@@ -29,10 +32,17 @@ class MainActivity : ComponentActivity() {
         setContent {
             BarbarianGameTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                    // Greeting("Android", Modifier.padding(innerPadding))
+                    MainScreen(
+                        isLoggedIn = isLoggedIn ?:false,
+                        onLogout = {
+                            logout()
+                        },
+                        onLoginSuccess = {
+                            login(token = PREF_TOKEN)
+                        }
                     )
+                    }
                 }
             }
         }
