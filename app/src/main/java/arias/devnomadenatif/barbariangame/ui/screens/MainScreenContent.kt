@@ -1,15 +1,13 @@
-package com.nerjal.barbariangame.ui.screens
+package arias.devnomadenatif.barbariangame.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.nerjal.barbariangame.ui.screens.home.HomeScreen
-import com.nerjal.barbariangame.ui.screens.login.LoginScreen
-import com.nerjal.barbariangame.ui.screens.signup.SignUpScreen
-
-import com.nerjal.barbariangame.ui.screens.AuthScreen
+import arias.devnomadenatif.barbariangame.ui.screens.home.HomeScreen
+import arias.devnomadenatif.barbariangame.ui.screens.login.LoginScreen
+import arias.devnomadenatif.barbariangame.ui.screens.signup.SignUpScreen
 
 @Composable
 fun MainScreenContent(

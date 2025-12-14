@@ -1,4 +1,4 @@
-package com.nerjal.barbariangame
+package arias.devnomadenatif.barbariangame
 
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName

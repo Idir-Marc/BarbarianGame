@@ -1,4 +1,4 @@
-package com.nerjal.barbariangame
+package arias.devnomadenatif.barbariangame
 
 import android.content.Context
 import androidx.work.CoroutineWorker

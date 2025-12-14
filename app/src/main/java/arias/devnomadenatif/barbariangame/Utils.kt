@@ -1,4 +1,4 @@
-package com.nerjal.barbariangame
+package arias.devnomadenatif.barbariangame
 
 import android.Manifest
 import android.app.PendingIntent

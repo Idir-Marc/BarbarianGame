@@ -1,12 +1,12 @@
-package com.nerjal.barbariangame.ui.screens.signup
+package arias.devnomadenatif.barbariangame.ui.screens.signup
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nerjal.barbariangame.AuthBody
-import com.nerjal.barbariangame.Utils
+import arias.devnomadenatif.barbariangame.AuthBody
+import arias.devnomadenatif.barbariangame.Utils
 import kotlinx.coroutines.launch
 
 data class SignUpUiState(

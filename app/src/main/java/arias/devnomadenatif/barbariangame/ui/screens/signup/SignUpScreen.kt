@@ -1,4 +1,4 @@
-package com.nerjal.barbariangame.ui.screens.signup
+package arias.devnomadenatif.barbariangame.ui.screens.signup
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*

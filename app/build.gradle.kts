@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.nerjal.barbariangame"
+    namespace = "arias.devnomadenatif.barbariangame"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.nerjal.barbariangame"
+        applicationId = "arias.devnomadenatif.barbariangame"
         minSdk = 28
         targetSdk = 36
         versionCode = 1

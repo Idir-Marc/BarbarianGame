@@ -1,4 +1,4 @@
-package com.nerjal.barbariangame.ui.theme
+package arias.devnomadenatif.barbariangame.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

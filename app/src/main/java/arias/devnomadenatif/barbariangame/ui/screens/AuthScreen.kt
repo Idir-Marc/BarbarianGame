@@ -1,4 +1,4 @@
-package com.nerjal.barbariangame.ui.screens
+package arias.devnomadenatif.barbariangame.ui.screens
 
 enum class AuthScreen {
     LOGIN,

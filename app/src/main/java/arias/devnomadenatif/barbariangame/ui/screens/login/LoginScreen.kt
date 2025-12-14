@@ -1,4 +1,4 @@
-package com.nerjal.barbariangame.ui.screens.login
+package arias.devnomadenatif.barbariangame.ui.screens.login
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

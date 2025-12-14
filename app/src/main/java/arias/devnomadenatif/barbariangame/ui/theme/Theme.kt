@@ -1,6 +1,5 @@
-package com.nerjal.barbariangame.ui.theme
+package arias.devnomadenatif.barbariangame.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
