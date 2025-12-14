@@ -22,11 +22,12 @@ fun MainScreenContent(
 
     if (localIsLoggedIn) {
         HomeScreen(
+            //TODO homogénéiser les deux paramètres (peuvent être facilement fusionnés)
             onLogout = { onLogout()
                 localIsLoggedIn = false
             },
             moveToLoginScreen = { currentScreen = AuthScreen.LOGIN },
-            context
+            context = context
         )
     } else {
         when (currentScreen) {
@@ -42,6 +43,16 @@ fun MainScreenContent(
                 onSignUpSuccess = { currentScreen = AuthScreen.LOGIN },
                 onBackToLogin = { currentScreen = AuthScreen.LOGIN }
             )
+
+            AuthScreen.HOME -> HomeScreen(
+                //TODO homogénéiser les deux paramètres (peuvent être facilement fusionnés)
+                onLogout = { onLogout()
+                    localIsLoggedIn = false
+                },
+                moveToLoginScreen = { currentScreen = AuthScreen.LOGIN },
+                context = context
+            )
+
 
             else -> {}
         }

@@ -1,9 +1,23 @@
 package arias.devnomadenatif.barbariangame.ui.screens.home
 
 import android.content.Context
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -12,10 +26,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.lifecycle.viewModelScope
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import arias.devnomadenatif.barbariangame.updateAvatarCache
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,13 +45,34 @@ fun HomeScreen(
     onLogout: () -> Unit,
     moveToLoginScreen: () -> Unit,
     context: Context,
-    viewModel: HomeScreenViewModel = viewModel()
+    viewModel: HomeViewModel = viewModel()
 ) {
-    viewModel.viewModelScope.launch {
+
+    val uiState by viewModel.uiState
+    var showCreateDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
         if (!updateAvatarCache(context)) {
             moveToLoginScreen()
         }
     }
+
+
+    if (showCreateDialog) {
+        CreateBarbarianDialog(
+            availableAvatarIds = listOf(1, 2, 3, 4, 5),
+            onDismiss = { showCreateDialog = false },
+            onConfirm = { name, avatarId ->
+                viewModel.createBarbarian(
+                    name = name,
+                    avatarId = avatarId
+                ) {
+                    showCreateDialog = false
+                }
+            }
+        )
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -45,13 +88,141 @@ fun HomeScreen(
             )
         }
     ) { padding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Bienvenue, barbare !")
+        when {
+            uiState.isLoading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+            uiState.notAuthenticated -> {
+                LaunchedEffect(Unit) {
+                    moveToLoginScreen()
+                }
+            }
+
+            uiState.barbare == null -> {
+                // Aucun barbare existant
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text("Aucun barbare trouvé")
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Button(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = {
+                        // TODO: navigate to create barbarian screen
+                        showCreateDialog = true
+                    }) {
+                        Text("Créer mon barbare")
+                    }
+                }
+            }
+
+            else -> {
+                val barbarian = uiState.barbare!!
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .pointerInput(Unit) {
+                            detectHorizontalDragGestures { _, dragAmount ->
+                                when {
+                                    dragAmount > 50 -> {
+                                        // TODO: onGoToHistory()
+                                    }
+                                    dragAmount < -50 -> {
+                                        // TODO: onGoToLeaderboard()
+                                    }
+                                }
+                            }
+                        },
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    // 🧔 Barbarian header
+                    Row(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Image(
+                            painter = painterResource(
+                                id = context.resources.getIdentifier(
+                                    "avatar_${barbarian.avatarId}",
+                                    "drawable",
+                                    context.packageName
+                                )
+                            ),
+                            contentDescription = "Avatar",
+                            modifier = Modifier
+                                .size(80.dp)
+                                .clip(CircleShape)
+                        )
+
+                        Spacer(modifier = Modifier.width(16.dp))
+
+                        Column {
+                            Text(
+                                barbarian.name,
+                                style = MaterialTheme.typography.headlineSmall
+                            )
+                            Text(
+                                "LOVE ${barbarian.love} • EXP ${barbarian.exp}"
+                            )
+                        }
+                    }
+
+                    // ➕ Create new barbarian
+                    Button(
+                        onClick = {
+                            // TODO: confirm delete & create new barbarian
+                        },
+                        modifier = Modifier.padding(8.dp)
+                    ) {
+                        Text("Créer un nouveau barbare")
+                    }
+
+                    // 📊 Stats
+                    Card(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(
+                                "Statistiques",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            Text("Points disponibles : ${barbarian.skillPoints}")
+                            Text("Attaque : ${barbarian.attack}")
+                            Text("Défense : ${barbarian.defense}")
+                            Text("Précision : ${barbarian.accuracy}")
+                            Text("Évasion : ${barbarian.evasion}")
+
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                "Formulaire d’amélioration (placeholder)",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

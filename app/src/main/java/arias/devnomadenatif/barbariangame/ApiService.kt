@@ -33,7 +33,7 @@ interface ApiService {
     @POST("logout")
     suspend fun logout(): Response<Void>
 
-    @POST("crate_or_reset_barbarian")
+    @POST("create_or_reset_barbarian")
     suspend fun createOrResetBarbarian(@Body body: BarbarianBody): Response<Void>
 
     @POST("spend_skill_points")
