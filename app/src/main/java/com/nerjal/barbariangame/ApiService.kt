@@ -25,25 +25,19 @@ interface ApiService {
 
     @POST("register")
     // the server returns no JSON body; use Void so the kotlinx converter isn't required to serialize Void
-    suspend fun register(@Body body: Map<String, String>): Response<Void>
+    suspend fun register(@Body body: AuthBody): Response<Void>
 
-
-    @FormUrlEncoded
     @POST("login")
-    suspend fun login(@Field("username") username: String, @Field("password") password: String): Response<TokenHolder>
+    suspend fun login(@Body body: AuthBody): Response<TokenHolder>
 
     @POST
     suspend fun logout(): Response<Void>
 
-    @FormUrlEncoded
     @POST("crate_or_reset_barbarian")
-    suspend fun createOrResetBarbarian(@Field("name") name: String, @Field("avatar_id") avatarId: Int): Response<Void>
+    suspend fun createOrResetBarbarian(@Body body: BarbarianBody): Response<Void>
 
-    @FormUrlEncoded
     @POST("spend_skill_points")
-    suspend fun spendSkillPoints(
-        @Field("attack") attack: Int, @Field("defense") defense: Int,
-        @Field("accuracy") accuracy: Int, @Field("evasion") evasion: Int): Response<Void>
+    suspend fun spendSkillPoints(@Body body: SkillPointsBody): Response<Void>
 
     @POST("fight")
     suspend fun fight(): Response<FightOutcome>

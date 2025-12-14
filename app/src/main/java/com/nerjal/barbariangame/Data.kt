@@ -64,3 +64,12 @@ data class FightOutcome(
     val opponent: Barbarian, @SerialName("winner_id") val winnerId: Int,
     @SerialName("exp_gain") val expGain: Int, val log: FightLog
 )
+
+@Serializable
+data class AuthBody(val username: String, val password: String)
+
+@Serializable
+data class BarbarianBody(val name: String, @SerialName("avatar_id") val avatarId: Int)
+
+@Serializable
+data class SkillPointsBody(val attack: Int, val defense: Int, val accuracy: Int, val evasion: Int)

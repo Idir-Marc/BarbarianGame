@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nerjal.barbariangame.AuthBody
 import com.nerjal.barbariangame.Utils
 import kotlinx.coroutines.launch
 import java.lang.System.console
@@ -35,8 +36,7 @@ class SignUpViewModel : ViewModel() {
             uiState = SignUpUiState(isLoading = true)
 
             try {
-                val map = mapOf("username" to username, "password" to password)
-                val response = Utils.retrofitService.register(map)
+                val response = Utils.retrofitService.register(AuthBody(username, password))
 
                 when {
                     response.isSuccessful -> {
