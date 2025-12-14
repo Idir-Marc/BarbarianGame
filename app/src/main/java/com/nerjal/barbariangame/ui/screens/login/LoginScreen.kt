@@ -26,14 +26,16 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
-    onLoginSuccess: () -> Unit
+    onLoginSuccess: () -> Unit,
+    onSignUpClick: () -> Unit
+
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Barbarian Game") },
                 actions = {
-                    TextButton(onClick = { /* TODO: Navigate to Sign Up screen */ }) {
+                    TextButton(onClick = onSignUpClick) {
                         Text("S'inscrire")
                     }
                 }

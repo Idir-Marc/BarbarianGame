@@ -13,7 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
-import com.nerjal.barbariangame.ui.screens.MainScreen
+import com.nerjal.barbariangame.ui.screens.MainScreenContent
 import com.nerjal.barbariangame.ui.screens.home.HomeScreen
 import com.nerjal.barbariangame.ui.screens.login.LoginScreen
 import com.nerjal.barbariangame.ui.theme.BarbarianGameTheme
@@ -32,8 +32,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             BarbarianGameTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // Greeting("Android", Modifier.padding(innerPadding))
-                    MainScreen(
+                    //TODO : gérer le padding du scaffold
+                    MainScreenContent(
                         isLoggedIn = isLoggedIn ?:false,
                         onLogout = {
                             logout()
@@ -46,7 +46,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
 
     private fun updateAvatarCache() {
         if (!(isLoggedIn?:false)) return
