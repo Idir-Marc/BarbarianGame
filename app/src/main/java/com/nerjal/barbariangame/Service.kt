@@ -12,7 +12,6 @@ class BackgroundPeriodicWorker(appContext: Context, params: WorkerParameters) : 
         }
         val response = Utils.retrofitService.getMyBarbarian()
         if (!response.isSuccessful) {
-            Utils.invalidateToken(applicationContext)
             return Result.failure()
         }
         val barbarian = response.body() ?: return Result.retry()
