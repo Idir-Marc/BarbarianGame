@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name" translatable="false">Barbarian Game</string>
     <string name="login">Login</string>
+    <string name="passive_notification_with_level">Your barbarian %1$s has battled %2$d times and won %3$d levels!
+    </string>
+    <string name="passive_notification_no_level">Your barbarian %1$s has battled %2$d and won %3$d exp!</string>
+    <string name="passive_notification_no_exp">Your barbarian %1$s has tried to stand its ground %2$d times!</string>
 </resources>

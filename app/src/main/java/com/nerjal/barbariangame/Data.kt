@@ -73,3 +73,14 @@ data class BarbarianBody(val name: String, @SerialName("avatar_id") val avatarId
 
 @Serializable
 data class SkillPointsBody(val attack: Int, val defense: Int, val accuracy: Int, val evasion: Int)
+
+@Serializable
+data class UserProfile(
+    val barbarianName: String?,
+    val username: String,
+    val pwd: String,
+    var level: Int,
+    var exp: Int,
+    var lastKnownFight: Int,
+    var lastKnownFightTime: Long
+)

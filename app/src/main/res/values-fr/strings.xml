@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="login">Connexion</string>
+    <string name="passive_notification_with_level">Votre barbare %1$s s\'est battu %2$d fois et a gagné %3$d niveaux!
+    </string>
+    <string name="passive_notification_no_level">Votre barbare %1$s s\'est battu %2$d fois et a gagné %3$d exp!</string>
+    <string name="passive_notification_no_exp">Votre barbare %1$s a défendu ses terres %2$d fois!</string>
 </resources>

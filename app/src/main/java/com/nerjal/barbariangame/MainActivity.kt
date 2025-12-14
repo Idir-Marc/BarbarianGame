@@ -16,18 +16,25 @@ import androidx.lifecycle.lifecycleScope
 import com.nerjal.barbariangame.ui.screens.MainScreenContent
 import com.nerjal.barbariangame.ui.screens.home.HomeScreen
 import com.nerjal.barbariangame.ui.screens.login.LoginScreen
+import androidx.work.Constraints
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequest
+import androidx.work.WorkManager
 import com.nerjal.barbariangame.ui.theme.BarbarianGameTheme
 import kotlinx.coroutines.launch
 import java.io.File
+import java.util.concurrent.TimeUnit
+import androidx.core.content.edit
 
 class MainActivity : ComponentActivity() {
     var isLoggedIn: Boolean? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        loadPreferences()
-        val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        isLoggedIn = preferences.getBoolean("loggedIn", false)
+        WorkManager.getInstance(this)
+            .cancelUniqueWork(WORK_NAME)
+        Utils.load(this)
+        isLoggedIn = Utils.isLoggedIn()
         enableEdgeToEdge()
         setContent {
             BarbarianGameTheme {
@@ -44,6 +51,21 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+
+    override fun onStop() {
+        super.onStop()
+        if (isLoggedIn == true) {
+            WorkManager.getInstance(this)
+                .enqueueUniquePeriodicWork(
+                    WORK_NAME, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
+                    PeriodicWorkRequest.Builder(BackgroundPeriodicWorker::class.java, 1, TimeUnit.HOURS)
+                        .setConstraints(
+                            Constraints.Builder().setRequiresBatteryNotLow(true).build()
+                        ) // avoid consuming battery power for a game
+                        .build()
+                )
+        }
+    }
 
     private fun updateAvatarCache() {
         if (!(isLoggedIn?:false)) return
@@ -78,50 +100,15 @@ class MainActivity : ComponentActivity() {
 
     private fun clearToken() {
         isLoggedIn = false
-        Utils.apiToken = null
-        val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        val editor = preferences.edit()
-        editor.putBoolean(PREF_LOGGED_IN, false)
-        editor.remove(PREF_TOKEN)
-    }
-
-    fun loadPreferences() {
-        val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        val editor = preferences.edit()
-        val apiBase: String
-        if (!preferences.contains(PREF_LOGGED_IN)) {
-            editor.putBoolean(PREF_LOGGED_IN, false)
-        }
-        if (!preferences.contains(PREF_DEV_MODE)) {
-            editor.putBoolean(PREF_DEV_MODE, false)
-        }
-        if (!preferences.contains(PREF_API_BASE)) {
-            editor.putString(PREF_API_BASE, DEFAULT_API_BASE)
-            apiBase = DEFAULT_API_BASE
-        } else {
-            apiBase = preferences.getString(PREF_API_BASE, null)?:DEFAULT_API_BASE
-        }
-        if (!preferences.contains(PREF_API_SUFFIX)) {
-            editor.putString(PREF_API_SUFFIX, DEFAULT_API_SUFFIX)
-            Utils.apiUriSuffix = DEFAULT_API_SUFFIX
-        } else {
-            Utils.apiUriSuffix = preferences.getString(PREF_API_SUFFIX, null)?:DEFAULT_API_SUFFIX
-        }
-        if (!preferences.getBoolean(PREF_LOGGED_IN, false) && preferences.contains(PREF_TOKEN)) {
-            editor.remove(PREF_TOKEN)
-        } else {
-            val token = preferences.getString(PREF_TOKEN, null)
-            token?.also { Utils.apiToken = it }
-        }
-        Utils.registerRetrofit(apiBase)
+        Utils.invalidateToken(this)
     }
 
     fun login(token: String) {
         val preferences = this.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
-        val editor = preferences.edit()
-        editor.putString(PREF_TOKEN, token)
-        editor.putBoolean(PREF_LOGGED_IN, true)
-        Utils.apiToken = token
+        preferences.edit {
+            putString(PREF_TOKEN, token)
+            putBoolean(PREF_LOGGED_IN, true)
+        }
     }
 }
 

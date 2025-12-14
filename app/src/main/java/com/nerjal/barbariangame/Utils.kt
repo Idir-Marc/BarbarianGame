@@ -1,6 +1,18 @@
 package com.nerjal.barbariangame
 
+import android.Manifest
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Context.MODE_PRIVATE
+import android.content.Intent
+import android.content.pm.PackageManager
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.app.TaskStackBuilder
+import androidx.core.content.edit
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -17,6 +29,60 @@ object Utils {
     lateinit var apiUriSuffix : String
     lateinit var apiUserAgent : String
     var apiToken: String? = null
+    var profile: UserProfile? = null
+    private var initialized: Boolean = false
+
+    fun isLoggedIn() = apiToken != null
+
+    fun load(appContext: Context) {
+        if (initialized) return
+        val preferences = appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE)
+        val editor = preferences.edit()
+        val apiBase: String
+        if (!preferences.contains(PREF_LOGGED_IN)) {
+            editor.putBoolean(PREF_LOGGED_IN, false)
+        }
+        if (!preferences.contains(PREF_DEV_MODE)) {
+            editor.putBoolean(PREF_DEV_MODE, false)
+        }
+        if (!preferences.contains(PREF_API_BASE)) {
+            editor.putString(PREF_API_BASE, DEFAULT_API_BASE)
+            apiBase = DEFAULT_API_BASE
+        } else {
+            apiBase = preferences.getString(PREF_API_BASE, null)?:DEFAULT_API_BASE
+        }
+        if (!preferences.contains(PREF_API_SUFFIX)) {
+            editor.putString(PREF_API_SUFFIX, DEFAULT_API_SUFFIX)
+            apiUriSuffix = DEFAULT_API_SUFFIX
+        } else {
+            apiUriSuffix = preferences.getString(PREF_API_SUFFIX, null)?:DEFAULT_API_SUFFIX
+        }
+        if (!preferences.getBoolean(PREF_LOGGED_IN, false) && preferences.contains(PREF_TOKEN)) {
+            editor.remove(PREF_TOKEN)
+        } else {
+            val token = preferences.getString(PREF_TOKEN, null)
+            token?.also { apiToken = it }
+            val profileJson = preferences.getString(PREF_PROFILE, null)
+            profileJson?.also { profile = Json.decodeFromString(it) }
+        }
+        editor.apply()
+        registerRetrofit(apiBase)
+        initialized = true
+    }
+
+    fun updateProfile(appContext: Context) {
+        appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
+            putString(PREF_PROFILE, Json.encodeToString(profile))
+        }
+    }
+
+    fun invalidateToken(appContext: Context) {
+        apiToken = null
+        appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
+            putBoolean(PREF_LOGGED_IN, false)
+            remove(PREF_TOKEN)
+        }
+    }
 
     fun registerRetrofit(apiUriBase: String) {
         val client = OkHttpClient.Builder()
@@ -30,6 +96,33 @@ object Utils {
             .client(client)
             .build()
         retrofitService = retrofit.create(ApiService::class.java)
+    }
+
+    fun createOrUpdateNotification(appContext: Context, name: String, levelUp: Int?, expUp: Int?, battles: Int) {
+        val str = (if (levelUp != null )
+                appContext.getString(R.string.passive_notification_with_level, name, battles, levelUp)
+            else if (expUp != null)
+                appContext.getString(R.string.passive_notification_no_level, name, battles, expUp)
+            else
+                appContext.getString(R.string.passive_notification_no_exp, name, battles))
+        val builder = NotificationCompat.Builder(appContext, APP_NAME)
+            .setSmallIcon(R.drawable.wood_club)
+            .setContentTitle(appContext.getString(R.string.app_name))
+            .setContentText(str)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setContentIntent(TaskStackBuilder.create(appContext).run {
+                addNextIntent(Intent(appContext, MainActivity::class.java))
+                getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT)
+            })
+            .setAutoCancel(true)
+        with (NotificationManagerCompat.from(appContext)) {
+            if (ActivityCompat.checkSelfPermission(appContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                return@with
+            }
+            // we shouldn't need any different notification ID ; will automatically replace any existing notification
+            notify(0, builder.build())
+        }
     }
 
     class UserAgentInterceptor : Interceptor {
