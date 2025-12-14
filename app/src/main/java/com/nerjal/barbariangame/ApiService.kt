@@ -30,7 +30,7 @@ interface ApiService {
     @POST("login")
     suspend fun login(@Body body: AuthBody): Response<TokenHolder>
 
-    @POST
+    @POST("logout")
     suspend fun logout(): Response<Void>
 
     @POST("crate_or_reset_barbarian")

@@ -14,24 +14,29 @@ import com.nerjal.barbariangame.ui.screens.AuthScreen
 @Composable
 fun MainScreenContent(
     isLoggedIn: Boolean,
-    onLoginSuccess: () -> Unit,
-    onLogout: () -> Unit
+    tokenConsumer: (String) -> Unit,
+    onLogout: () -> Unit,
+    healthChecker: () -> Unit
 ) {
     var currentScreen by remember { mutableStateOf(AuthScreen.LOGIN) }
+    var localIsLoggedIn by remember { mutableStateOf(isLoggedIn) }
 
-    if (isLoggedIn) {
-        when (currentScreen) {
-            AuthScreen.HOME -> HomeScreen(
-                onLogout = onLogout
-            )
+    if (localIsLoggedIn) {
+        HomeScreen(
+            onLogout = { onLogout()
+                localIsLoggedIn = false
+                currentScreen = AuthScreen.LOGIN
 
-            else -> {}
-        }
+            }
+        )
     } else {
         when (currentScreen) {
             AuthScreen.LOGIN -> LoginScreen(
-                onLoginSuccess = onLoginSuccess,
-                onSignUpClick = { currentScreen = AuthScreen.SIGN_UP }
+                onLoginSuccess = { localIsLoggedIn = true
+                    currentScreen = AuthScreen.HOME
+                },
+                onSignUpClick = { currentScreen = AuthScreen.SIGN_UP },
+                tokenConsumer = tokenConsumer
             )
 
             AuthScreen.SIGN_UP -> SignUpScreen(

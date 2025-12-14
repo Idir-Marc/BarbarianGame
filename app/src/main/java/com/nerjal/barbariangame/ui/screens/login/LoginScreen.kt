@@ -16,20 +16,27 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
-    onSignUpClick: () -> Unit
+    onSignUpClick: () -> Unit,
+    tokenConsumer: (String) -> Unit,
+    viewModel: LoginViewModel = viewModel()
 
 ) {
+    val uiState = viewModel.uiState
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -48,8 +55,8 @@ fun LoginScreen(
                 .padding(innerPadding),
             contentAlignment = Alignment.Center
         ) {
-            val username = remember { mutableStateOf("") }
-            val password = remember { mutableStateOf("") }
+            var username by remember { mutableStateOf("") }
+            var password by remember { mutableStateOf("") }
             val loginError = remember { mutableStateOf<String?>(null) }
 
             Column(
@@ -59,8 +66,8 @@ fun LoginScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 OutlinedTextField(
-                    value = username.value,
-                    onValueChange = { username.value = it },
+                    value = username,
+                    onValueChange = { username = it },
                     label = { Text("Nom d'utilisateur") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -69,8 +76,8 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 OutlinedTextField(
-                    value = password.value,
-                    onValueChange = { password.value = it },
+                    value = password,
+                    onValueChange = { password = it },
                     label = { Text("Mot de passe") },
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
@@ -79,13 +86,16 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                Button(onClick = {
-                    if (username.value.isNotBlank() && password.value.isNotBlank()) {
-                        loginError.value = null
-                        onLoginSuccess()
-                    } else {
-                        loginError.value = "Veuillez remplir tous les champs"
-                    }
+                Button(
+                    enabled = !uiState.isLoading,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        viewModel.Login(
+                            username = username,
+                            password = password,
+                            tokenConsumer = tokenConsumer,
+                            onSuccess = onLoginSuccess
+                        )
                 }) {
                     Text("Se connecter")
                 }

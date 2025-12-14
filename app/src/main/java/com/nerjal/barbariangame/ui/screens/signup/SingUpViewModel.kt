@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.nerjal.barbariangame.AuthBody
 import com.nerjal.barbariangame.Utils
 import kotlinx.coroutines.launch
-import java.lang.System.console
 
 data class SignUpUiState(
     val isLoading: Boolean = false,

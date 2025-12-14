@@ -44,9 +44,10 @@ class MainActivity : ComponentActivity() {
                     onLogout = {
                         logout()
                     },
-                    onLoginSuccess = {
-                        login(token = PREF_TOKEN)
-                    }
+                    tokenConsumer = {
+                        login(token = it)
+                    },
+                    healthChecker = { updateAvatarCache() }
                 )
                 }
             }
