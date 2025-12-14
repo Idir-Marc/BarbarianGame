@@ -1,12 +1,15 @@
 package com.nerjal.barbariangame
 
 import android.Manifest
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
+import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.app.TaskStackBuilder
 import androidx.core.content.edit
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.encodeToString
@@ -108,6 +111,10 @@ object Utils {
             .setContentText(str)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setContentIntent(TaskStackBuilder.create(appContext).run {
+                addNextIntent(Intent(appContext, MainActivity::class.java))
+                getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT)
+            })
             .setAutoCancel(true)
         with (NotificationManagerCompat.from(appContext)) {
             if (ActivityCompat.checkSelfPermission(appContext, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
