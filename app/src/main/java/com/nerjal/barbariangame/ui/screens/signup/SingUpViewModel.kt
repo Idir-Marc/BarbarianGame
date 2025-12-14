@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nerjal.barbariangame.Utils
 import kotlinx.coroutines.launch
+import java.lang.System.console
 
 data class SignUpUiState(
     val isLoading: Boolean = false,
@@ -34,7 +35,8 @@ class SignUpViewModel : ViewModel() {
             uiState = SignUpUiState(isLoading = true)
 
             try {
-                val response = Utils.retrofitService.register(username = username, password = password)
+                val map = mapOf("username" to username, "password" to password)
+                val response = Utils.retrofitService.register(map)
 
                 when {
                     response.isSuccessful -> {
@@ -44,6 +46,7 @@ class SignUpViewModel : ViewModel() {
                     }
 
                     response.code() == 400 -> {
+                        // 400 : nom d’utilisateur déjà pris
                         uiState = SignUpUiState(
                             errorMessage = "Nom d’utilisateur déjà pris"
                         )
@@ -57,11 +60,12 @@ class SignUpViewModel : ViewModel() {
                 }
             } catch (e: Exception) {
                 uiState = SignUpUiState(
-                    errorMessage = "Erreur réseau"
+                    errorMessage = "Erreur réseau" + e.message
                 )
             }
         }
     }
+
 
     fun clearError() {
         uiState = uiState.copy(errorMessage = null)

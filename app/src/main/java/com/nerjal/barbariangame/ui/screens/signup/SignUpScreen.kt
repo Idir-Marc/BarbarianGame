@@ -26,9 +26,9 @@ fun SignUpScreen(
         topBar = {
             TopAppBar(
                 title = { Text("Inscription") },
-                navigationIcon = {
+                actions = {
                     TextButton(onClick = onBackToLogin) {
-                        Text("Retour")
+                        Text("Déjà Inscrit")
                     }
                 }
             )

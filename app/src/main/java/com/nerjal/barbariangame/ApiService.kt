@@ -23,10 +23,10 @@ interface ApiService {
     @GET("leaderboard")
     suspend fun getLeaderboard(): Response<List<Barbarian>>
 
-    @FormUrlEncoded
     @POST("register")
-    // we need the response status in order to know what
-    suspend fun register(@Field("username") username: String, @Field("password") password: String): Response<Any>
+    // the server returns no JSON body; use Void so the kotlinx converter isn't required to serialize Any
+    suspend fun register(@Body body: Map<String, String>): Response<Void>
+
 
     @FormUrlEncoded
     @POST("login")
