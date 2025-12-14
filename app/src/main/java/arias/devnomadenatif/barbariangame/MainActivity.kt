@@ -41,12 +41,11 @@ class MainActivity : ComponentActivity() {
                     },
                     tokenConsumer = {
                         login(token = it)
-                    },
-                    healthChecker = { updateAvatarCache() }
+                    }
                 )
-                }
             }
         }
+    }
 
     override fun onStop() {
         super.onStop()
@@ -60,25 +59,6 @@ class MainActivity : ComponentActivity() {
                         ) // avoid consuming battery power for a game
                         .build()
                 )
-        }
-    }
-
-    private fun updateAvatarCache() {
-        if (!(isLoggedIn?:false)) return
-        lifecycleScope.launch {
-            val dir = baseContext.cacheDir
-            val response = Utils.retrofitService.getAvatars()
-            if (!response.isSuccessful) {
-                clearToken()
-                return@launch
-            }
-            response.body()?.forEach { avatar ->
-                if (!File(dir, "avatar_${avatar.id}.png").exists()) {
-                    // only download file if it doesn't exist locally
-                    // we could also use a history of when avatars were last downloaded, to update them if changed
-                    downloadToCache(avatar.uri, baseContext.cacheDir, avatar.id, Utils.apiToken)
-                }
-            }
         }
     }
 

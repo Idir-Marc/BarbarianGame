@@ -13,8 +13,7 @@ import arias.devnomadenatif.barbariangame.ui.screens.signup.SignUpScreen
 fun MainScreenContent(
     isLoggedIn: Boolean,
     tokenConsumer: (String) -> Unit,
-    onLogout: () -> Unit,
-    healthChecker: () -> Unit
+    onLogout: () -> Unit
 ) {
     var currentScreen by remember { mutableStateOf(AuthScreen.LOGIN) }
     var localIsLoggedIn by remember { mutableStateOf(isLoggedIn) }
