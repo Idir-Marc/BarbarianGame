@@ -17,31 +17,27 @@ import androidx.work.PeriodicWorkRequest
 import androidx.work.WorkManager
 import arias.devnomadenatif.barbariangame.ui.theme.BarbarianGameTheme
 import kotlinx.coroutines.launch
-import java.io.File
 import java.util.concurrent.TimeUnit
 import androidx.core.content.edit
 
 class MainActivity : ComponentActivity() {
-    var isLoggedIn: Boolean? = null
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         WorkManager.getInstance(this)
             .cancelUniqueWork(WORK_NAME)
         Utils.load(this)
-        isLoggedIn = Utils.isLoggedIn()
         enableEdgeToEdge()
         setContent {
             BarbarianGameTheme {
                 //TODO : besoin scaffold ?
                 MainScreenContent(
-                    isLoggedIn = isLoggedIn ?:false,
+                    this,
                     onLogout = {
                         logout()
                     },
                     tokenConsumer = {
                         login(token = it)
-                    }
+                    },
                 )
             }
         }
@@ -49,7 +45,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        if (isLoggedIn == true) {
+        if (Utils.isLoggedIn()) {
             WorkManager.getInstance(this)
                 .enqueueUniquePeriodicWork(
                     WORK_NAME, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
@@ -63,7 +59,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun logout() {
-        if (!(isLoggedIn?:false)) return
+        if (!(Utils.isLoggedIn())) return
         lifecycleScope.launch {
             val response = Utils.retrofitService.logout()
             if (!response.isSuccessful) {
@@ -75,7 +71,6 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun clearToken() {
-        isLoggedIn = false
         Utils.invalidateToken(this)
     }
 

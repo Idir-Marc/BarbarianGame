@@ -1,30 +1,32 @@
 package arias.devnomadenatif.barbariangame.ui.screens
 
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import arias.devnomadenatif.barbariangame.Utils
 import arias.devnomadenatif.barbariangame.ui.screens.home.HomeScreen
 import arias.devnomadenatif.barbariangame.ui.screens.login.LoginScreen
 import arias.devnomadenatif.barbariangame.ui.screens.signup.SignUpScreen
 
 @Composable
 fun MainScreenContent(
-    isLoggedIn: Boolean,
+    context: Context,
     tokenConsumer: (String) -> Unit,
     onLogout: () -> Unit
 ) {
     var currentScreen by remember { mutableStateOf(AuthScreen.LOGIN) }
-    var localIsLoggedIn by remember { mutableStateOf(isLoggedIn) }
+    var localIsLoggedIn by remember { mutableStateOf(Utils.isLoggedIn()) }
 
     if (localIsLoggedIn) {
         HomeScreen(
             onLogout = { onLogout()
                 localIsLoggedIn = false
-                currentScreen = AuthScreen.LOGIN
-
-            }
+            },
+            moveToLoginScreen = { currentScreen = AuthScreen.LOGIN },
+            context
         )
     } else {
         when (currentScreen) {

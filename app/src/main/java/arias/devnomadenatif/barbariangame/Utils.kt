@@ -169,12 +169,12 @@ object Utils {
     }
 }
 
-fun updateAvatarCache(appContext: Context, scope: CoroutineScope): Deferred<Boolean> = scope.async {
+suspend fun updateAvatarCache(appContext: Context): Boolean {
     val dir = appContext.cacheDir
     val response = Utils.retrofitService.getAvatars()
     if (!response.isSuccessful) {
         Utils.invalidateToken(appContext)
-        return@async false
+        return false
     }
     response.body()?.forEach { avatar ->
         if (!File(dir, "avatar_${avatar.id}.png").exists()) {
@@ -183,7 +183,7 @@ fun updateAvatarCache(appContext: Context, scope: CoroutineScope): Deferred<Bool
             downloadToCache(avatar.uri, dir, avatar.id, Utils.apiToken)
         }
     }
-    return@async true
+    return true
 }
 
 fun downloadToCache(uri: String, cacheDir: File, id: Int, token: String?) {
