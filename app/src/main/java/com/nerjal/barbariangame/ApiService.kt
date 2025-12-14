@@ -23,27 +23,21 @@ interface ApiService {
     @GET("leaderboard")
     suspend fun getLeaderboard(): Response<List<Barbarian>>
 
-    @FormUrlEncoded
     @POST("register")
-    // we need the response status in order to know what
-    suspend fun register(@Field("username") username: String, @Field("password") password: String): Response<Any>
+    // the server returns no JSON body; use Void so the kotlinx converter isn't required to serialize Void
+    suspend fun register(@Body body: AuthBody): Response<Void>
 
-    @FormUrlEncoded
     @POST("login")
-    suspend fun login(@Field("username") username: String, @Field("password") password: String): Response<TokenHolder>
+    suspend fun login(@Body body: AuthBody): Response<TokenHolder>
 
-    @POST
-    suspend fun logout(): Response<Any>
+    @POST("logout")
+    suspend fun logout(): Response<Void>
 
-    @FormUrlEncoded
     @POST("crate_or_reset_barbarian")
-    suspend fun createOrResetBarbarian(@Field("name") name: String, @Field("avatar_id") avatarId: Int): Response<Any>
+    suspend fun createOrResetBarbarian(@Body body: BarbarianBody): Response<Void>
 
-    @FormUrlEncoded
     @POST("spend_skill_points")
-    suspend fun spendSkillPoints(
-        @Field("attack") attack: Int, @Field("defense") defense: Int,
-        @Field("accuracy") accuracy: Int, @Field("evasion") evasion: Int): Response<Any>
+    suspend fun spendSkillPoints(@Body body: SkillPointsBody): Response<Void>
 
     @POST("fight")
     suspend fun fight(): Response<FightOutcome>

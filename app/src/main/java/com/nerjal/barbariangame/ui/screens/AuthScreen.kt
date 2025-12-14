@@ -1,0 +1,7 @@
+package com.nerjal.barbariangame.ui.screens
+
+enum class AuthScreen {
+    LOGIN,
+    SIGN_UP,
+    HOME
+}

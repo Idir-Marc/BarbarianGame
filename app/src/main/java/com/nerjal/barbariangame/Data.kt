@@ -66,6 +66,15 @@ data class FightOutcome(
 )
 
 @Serializable
+data class AuthBody(val username: String, val password: String)
+
+@Serializable
+data class BarbarianBody(val name: String, @SerialName("avatar_id") val avatarId: Int)
+
+@Serializable
+data class SkillPointsBody(val attack: Int, val defense: Int, val accuracy: Int, val evasion: Int)
+
+@Serializable
 data class UserProfile(
     val barbarianName: String?,
     val username: String,

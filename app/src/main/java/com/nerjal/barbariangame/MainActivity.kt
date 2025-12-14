@@ -13,6 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.lifecycleScope
+import com.nerjal.barbariangame.ui.screens.MainScreenContent
+import com.nerjal.barbariangame.ui.screens.home.HomeScreen
+import com.nerjal.barbariangame.ui.screens.login.LoginScreen
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequest
@@ -35,15 +38,20 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             BarbarianGameTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                //TODO : besoin scaffold ?
+                MainScreenContent(
+                    isLoggedIn = isLoggedIn ?:false,
+                    onLogout = {
+                        logout()
+                    },
+                    tokenConsumer = {
+                        login(token = it)
+                    },
+                    healthChecker = { updateAvatarCache() }
+                )
                 }
             }
         }
-    }
 
     override fun onStop() {
         super.onStop()
