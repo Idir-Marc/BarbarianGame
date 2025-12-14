@@ -20,7 +20,13 @@ fun MainScreenContent(
     var currentScreen by remember { mutableStateOf(AuthScreen.LOGIN) }
 
     if (isLoggedIn) {
-        HomeScreen(onLogout)
+        when (currentScreen) {
+            AuthScreen.HOME -> HomeScreen(
+                onLogout = onLogout
+            )
+
+            else -> {}
+        }
     } else {
         when (currentScreen) {
             AuthScreen.LOGIN -> LoginScreen(

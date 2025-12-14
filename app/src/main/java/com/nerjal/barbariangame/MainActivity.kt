@@ -31,18 +31,16 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             BarbarianGameTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    //TODO : gérer le padding du scaffold
-                    MainScreenContent(
-                        isLoggedIn = isLoggedIn ?:false,
-                        onLogout = {
-                            logout()
-                        },
-                        onLoginSuccess = {
-                            login(token = PREF_TOKEN)
-                        }
-                    )
+                //TODO : besoin scaffold ?
+                MainScreenContent(
+                    isLoggedIn = isLoggedIn ?:false,
+                    onLogout = {
+                        logout()
+                    },
+                    onLoginSuccess = {
+                        login(token = PREF_TOKEN)
                     }
+                )
                 }
             }
         }

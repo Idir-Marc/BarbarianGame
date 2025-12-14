@@ -7,13 +7,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SignUpScreen(
     onSignUpSuccess: () -> Unit,
-    onBackToLogin: () -> Unit
+    onBackToLogin: () -> Unit,
+    viewModel: SignUpViewModel = viewModel()
 ) {
+    val uiState = viewModel.uiState
+
+    var username by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -33,10 +41,6 @@ fun SignUpScreen(
                 .padding(innerPadding),
             contentAlignment = Alignment.Center
         ) {
-            val username = remember { mutableStateOf("") }
-            val password = remember { mutableStateOf("") }
-            val confirmPassword = remember { mutableStateOf("") }
-            val error = remember { mutableStateOf<String?>(null) }
 
             Column(
                 modifier = Modifier
@@ -44,9 +48,13 @@ fun SignUpScreen(
                     .fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+
                 OutlinedTextField(
-                    value = username.value,
-                    onValueChange = { username.value = it },
+                    value = username,
+                    onValueChange = {
+                        username = it
+                        viewModel.clearError()
+                    },
                     label = { Text("Nom d'utilisateur") },
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -54,8 +62,11 @@ fun SignUpScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 OutlinedTextField(
-                    value = password.value,
-                    onValueChange = { password.value = it },
+                    value = password,
+                    onValueChange = {
+                        password = it
+                        viewModel.clearError()
+                    },
                     label = { Text("Mot de passe") },
                     visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth()
@@ -64,8 +75,11 @@ fun SignUpScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 OutlinedTextField(
-                    value = confirmPassword.value,
-                    onValueChange = { confirmPassword.value = it },
+                    value = confirmPassword,
+                    onValueChange = {
+                        confirmPassword = it
+                        viewModel.clearError()
+                    },
                     label = { Text("Confirmer le mot de passe") },
                     visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth()
@@ -73,29 +87,39 @@ fun SignUpScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                Button(onClick = {
-                    when {
-                        username.value.isBlank() ||
-                                password.value.isBlank() ||
-                                confirmPassword.value.isBlank() ->
-                            error.value = "Tous les champs sont requis"
-
-                        password.value != confirmPassword.value ->
-                            error.value = "Les mots de passe ne correspondent pas"
-
-                        else -> {
-                            error.value = null
-                            // ⚠️ appel API d'inscription plus tard
-                            onSignUpSuccess()
+                Button(
+                    enabled = !uiState.isLoading,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        if (password != confirmPassword) {
+                            // validation locale simple
+                            // (le ViewModel gère le reste)
+                            return@Button
                         }
+
+                        viewModel.signUp(
+                            username = username,
+                            password = password,
+                            onSuccess = onSignUpSuccess
+                        )
                     }
-                }) {
-                    Text("Créer le compte")
+                ) {
+                    if (uiState.isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Text("Créer le compte")
+                    }
                 }
 
-                error.value?.let {
+                uiState.errorMessage?.let {
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(text = it, color = MaterialTheme.colorScheme.error)
+                    Text(
+                        text = it,
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             }
         }

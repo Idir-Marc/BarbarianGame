@@ -33,7 +33,7 @@ fun LoginScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Barbarian Game") },
+                title = { Text("Connexion") },
                 actions = {
                     TextButton(onClick = onSignUpClick) {
                         Text("S'inscrire")
