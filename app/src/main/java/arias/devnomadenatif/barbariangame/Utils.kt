@@ -12,6 +12,9 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.TaskStackBuilder
 import androidx.core.content.edit
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
@@ -164,6 +167,23 @@ object Utils {
             return chain.proceed(request)
         }
     }
+}
+
+fun updateAvatarCache(appContext: Context, scope: CoroutineScope): Deferred<Boolean> = scope.async {
+    val dir = appContext.cacheDir
+    val response = Utils.retrofitService.getAvatars()
+    if (!response.isSuccessful) {
+        Utils.invalidateToken(appContext)
+        return@async false
+    }
+    response.body()?.forEach { avatar ->
+        if (!File(dir, "avatar_${avatar.id}.png").exists()) {
+            // only download file if it doesn't exist locally
+            // we could also use a history of when avatars were last downloaded, to update them if changed
+            downloadToCache(avatar.uri, dir, avatar.id, Utils.apiToken)
+        }
+    }
+    return@async true
 }
 
 fun downloadToCache(uri: String, cacheDir: File, id: Int, token: String?) {
