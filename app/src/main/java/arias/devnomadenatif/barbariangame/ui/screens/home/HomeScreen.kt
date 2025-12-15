@@ -41,6 +41,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import arias.devnomadenatif.barbariangame.AuthBody
 import arias.devnomadenatif.barbariangame.R
 import arias.devnomadenatif.barbariangame.SkillPointsBody
 import arias.devnomadenatif.barbariangame.Utils
@@ -54,6 +55,7 @@ fun HomeScreen(
     onLogout: () -> Unit,
     moveToLoginScreen: () -> Unit,
     context: Context,
+    tokenConsumer: (String) -> Unit,
     viewModel: HomeViewModel = viewModel()
 ) {
 
@@ -170,7 +172,15 @@ fun HomeScreen(
 
                 uiState.notAuthenticated -> {
                     LaunchedEffect(Unit) {
-                        //TODO use profile credentials to attempt acquiring a new token
+                        Utils.profile?.also { profile -> profile.username.also { username -> profile.pwd.also {pwd ->
+                            val r = Utils.retrofitService.login(AuthBody(username, pwd))
+                            if (r.isSuccessful) {
+                                r.body()?.also {
+                                    tokenConsumer(it.token)
+                                    return@LaunchedEffect
+                                }
+                            }
+                        }} }
                         moveToLoginScreen()
                     }
                 }

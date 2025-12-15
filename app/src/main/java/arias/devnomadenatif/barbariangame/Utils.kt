@@ -33,6 +33,7 @@ import java.net.URL
 
 object Utils {
     lateinit var retrofitService : ApiService
+        private set
     lateinit var apiUriSuffix : String
     lateinit var apiUserAgent : String
     var apiToken: String? = null

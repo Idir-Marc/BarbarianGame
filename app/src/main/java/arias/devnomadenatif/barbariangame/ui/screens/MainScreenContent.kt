@@ -28,7 +28,8 @@ fun MainScreenContent(
                 localIsLoggedIn = false
             },
             moveToLoginScreen = { currentScreen = AuthScreen.LOGIN },
-            context = context
+            context = context,
+            tokenConsumer = tokenConsumer
         )
     } else {
         when (currentScreen) {
@@ -52,7 +53,8 @@ fun MainScreenContent(
                     localIsLoggedIn = false
                 },
                 moveToLoginScreen = { currentScreen = AuthScreen.LOGIN },
-                context = context
+                context = context,
+                tokenConsumer = tokenConsumer
             )
 
 
