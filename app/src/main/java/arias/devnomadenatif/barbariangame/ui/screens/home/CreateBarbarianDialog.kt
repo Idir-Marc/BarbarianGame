@@ -1,16 +1,18 @@
 package arias.devnomadenatif.barbariangame.ui.screens.home
 
+import android.content.Context
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import arias.devnomadenatif.barbariangame.ui.screens.misc.AvatarGridSelector
 
 @Composable
 fun CreateBarbarianDialog(
-    availableAvatarIds: List<Int>,
     onDismiss: () -> Unit,
-    onConfirm: (name: String, avatarId: Int) -> Unit
+    onConfirm: (name: String, avatarId: Int) -> Unit,
+    context: Context
 ) {
     var name by remember { mutableStateOf("") }
     var selectedAvatarId by remember { mutableStateOf<Int?>(null) }
@@ -38,20 +40,11 @@ fun CreateBarbarianDialog(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Avatar selector (simple version)
-                Row {
-                    availableAvatarIds.forEach { id ->
-                        FilterChip(
-                            selected = selectedAvatarId == id,
-                            onClick = {
-                                selectedAvatarId = id
-                                error = null
-                            },
-                            label = { Text("Avatar $id") },
-                            modifier = Modifier.padding(end = 8.dp)
-                        )
-                    }
-                }
+                 AvatarGridSelector(
+                    context = context,
+                    selectedAvatarId = selectedAvatarId,
+                    onAvatarSelected = { selectedAvatarId = it; error = null }
+                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 

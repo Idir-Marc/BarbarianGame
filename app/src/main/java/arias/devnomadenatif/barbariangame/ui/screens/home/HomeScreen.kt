@@ -69,10 +69,8 @@ fun HomeScreen(
         }
     }
 
-
     if (showCreateDialog) {
         CreateBarbarianDialog(
-            availableAvatarIds = listOf(1, 2, 3, 4, 5),
             onDismiss = {     showCreateDialog = false },
             onConfirm = { name, avatarId ->
                 viewModel.createBarbarian(
@@ -82,7 +80,8 @@ fun HomeScreen(
                         showCreateDialog = false
                     }
                 )
-            }
+            },
+            context = context
         )
     }
 
@@ -98,6 +97,21 @@ fun HomeScreen(
             fightDialogKey = fightDialogKey
         )
     }
+
+    //DEBUG TODO
+    val cacheDir = context.cacheDir
+    Log.d("CACHE_DIR", "Chemin du cacheDir: ${cacheDir.absolutePath}")
+
+    val files = cacheDir.listFiles()
+    if (files.isNullOrEmpty()) {
+        Log.d("CACHE_DIR", "Le cache est vide")
+    } else {
+        Log.d("CACHE_DIR", "Fichiers dans le cache:")
+        files.forEach { file ->
+            Log.d("CACHE_DIR", "- ${file.name} (taille: ${file.length()} bytes)")
+        }
+    }
+
 
     Scaffold(
         topBar = {
