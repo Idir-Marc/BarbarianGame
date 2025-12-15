@@ -12,7 +12,8 @@ import java.util.Date
 @OptIn(ExperimentalSerializationApi::class)
 @Serializer(forClass = Date::class)
 object DateSerializer {
-    private val format = SimpleDateFormat("yyyy-MM-ddTkk:mm:ssZ")
+    private val format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'"
+    )
 
     override fun deserialize(decoder: Decoder): Date = format.parse(decoder.decodeString())?:Date()
 
