@@ -37,6 +37,8 @@ object Utils {
     lateinit var apiUserAgent : String
     var apiToken: String? = null
     var profile: UserProfile? = null
+        private set
+    private var profileMod: Boolean = false
     private var initialized: Boolean = false
 
     fun isLoggedIn() = apiToken != null
@@ -77,7 +79,54 @@ object Utils {
         initialized = true
     }
 
+    fun populateProfile(
+        barbarianName: String? = null, username: String? = null, pwd: String? = null, level: Int? = null,
+        exp: Int? = null, lastKnownFight: Int? = null, lastKnownFightTime: Long? = null
+    ) {
+        var p = this.profile
+        if (p == null) {
+            this.profile = UserProfile(
+                barbarianName, username?:return, pwd?:return, level?:1, exp?:0, lastKnownFight?:0, lastKnownFightTime?:0)
+            this.profileMod = true
+            return
+        }
+        var mod = false
+        if (barbarianName != null && barbarianName != p.barbarianName) {
+            mod = true
+            p = p.copy(barbarianName = barbarianName)
+        }
+        if (username != null && username != p.username) {
+            mod = true
+            p = p.copy(username = username)
+        }
+        if (pwd != null && pwd != p.pwd) {
+            mod = true
+            p = p.copy(pwd = pwd)
+        }
+        if (level != null && level != p.level) {
+            mod = true
+            p = p.copy(level = level)
+        }
+        if (exp != null && exp != p.exp) {
+            mod = true
+            p = p.copy(exp = exp)
+        }
+        if (lastKnownFight != null && lastKnownFight != p.lastKnownFight) {
+            mod = true
+            p = p.copy(lastKnownFight = lastKnownFight)
+        }
+        if (lastKnownFightTime != null && lastKnownFightTime != p.lastKnownFightTime) {
+            mod = true
+            p = p.copy(lastKnownFightTime = lastKnownFightTime)
+        }
+        if (mod) {
+            this.profileMod = true
+            this.profile = p
+        }
+    }
+
     fun updateProfile(appContext: Context) {
+        if (!profileMod) return
         appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
             putString(PREF_PROFILE, Json.encodeToString(profile))
         }
@@ -85,9 +134,12 @@ object Utils {
 
     fun invalidateToken(appContext: Context) {
         apiToken = null
+        profile = null
+        profileMod = false
         appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
             putBoolean(PREF_LOGGED_IN, false)
             remove(PREF_TOKEN)
+            remove(PREF_PROFILE)
         }
     }
 
