@@ -13,10 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.TaskStackBuilder
 import androidx.core.content.edit
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -27,8 +24,6 @@ import okhttp3.Response
 import retrofit2.Retrofit
 import java.io.File
 import java.io.FileNotFoundException
-import java.io.FileWriter
-import java.io.InputStreamReader
 import java.net.URL
 
 object Utils {
@@ -267,7 +262,7 @@ suspend fun downloadToCache(
                 input.copyTo(output)
             }
         }
-    } catch (e: FileNotFoundException) {
+    } catch (_: FileNotFoundException) {
         Log.e("AVATAR_DL", "Avatar not found (404): $fullUrl")
     } catch (e: Exception) {
         Log.e("AVATAR_DL", "Avatar download error", e)
