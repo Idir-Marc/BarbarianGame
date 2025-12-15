@@ -1,5 +1,6 @@
 package arias.devnomadenatif.barbariangame.ui.screens.home
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import arias.devnomadenatif.barbariangame.Barbarian
@@ -38,7 +39,15 @@ class HomeViewModel : ViewModel() {
                     }
 
                     response.isSuccessful -> {
-                        val barbare = response.body()
+                        val body = response.body()
+                        val barbare = if (body?.name.isNullOrEmpty()) {
+                            null
+                        } else {
+                            body
+                        }
+
+                        Log.d("barbarian_game", "barbare : $barbare")
+
 
                         if (barbare == null) {
                             uiState.value = HomeUiState(

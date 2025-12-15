@@ -48,12 +48,15 @@ fun HomeScreen(
     viewModel: HomeViewModel = viewModel()
 ) {
 
-    val uiState by viewModel.uiState
+    val uiState = viewModel.uiState.value
     var showCreateDialog by remember { mutableStateOf(false) }
+
 
     LaunchedEffect(Unit) {
         if (!updateAvatarCache(context)) {
             moveToLoginScreen()
+        } else {
+            viewModel.loadBarbarian()
         }
     }
 
@@ -74,7 +77,6 @@ fun HomeScreen(
         )
     }
 
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -90,6 +92,7 @@ fun HomeScreen(
             )
         }
     ) { padding ->
+
         when {
             uiState.isLoading -> {
                 Box(
@@ -122,7 +125,6 @@ fun HomeScreen(
                     Button(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
-                        // TODO: navigate to create barbarian screen
                         showCreateDialog = true
                     }) {
                         Text("Créer mon barbare")
@@ -131,7 +133,7 @@ fun HomeScreen(
             }
 
             else -> {
-                val barbarian = uiState.barbare!!
+                val barbarian = uiState.barbare
 
                 Column(
                     modifier = Modifier
@@ -152,7 +154,7 @@ fun HomeScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
 
-                    // 🧔 Barbarian header
+                    // Barbarian header
                     Row(
                         modifier = Modifier
                             .padding(16.dp)
@@ -186,17 +188,18 @@ fun HomeScreen(
                         }
                     }
 
-                    // ➕ Create new barbarian
+                    // Create new barbarian
                     Button(
                         onClick = {
-                            // TODO: confirm delete & create new barbarian
+                            // TODO: confirm delete
+                            showCreateDialog = true
                         },
                         modifier = Modifier.padding(8.dp)
                     ) {
                         Text("Créer un nouveau barbare")
                     }
 
-                    // 📊 Stats
+                    // Stats
                     Card(
                         modifier = Modifier
                             .padding(16.dp)
