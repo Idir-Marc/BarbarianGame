@@ -5,8 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import arias.devnomadenatif.barbariangame.Barbarian
 import arias.devnomadenatif.barbariangame.BarbarianBody
+import arias.devnomadenatif.barbariangame.FightOutcome
 import arias.devnomadenatif.barbariangame.Utils
+import arias.devnomadenatif.barbariangame.Utils.profile
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import retrofit2.HttpException
 
 data class HomeUiState(

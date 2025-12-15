@@ -1,6 +1,7 @@
 package arias.devnomadenatif.barbariangame.ui.screens.home
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import arias.devnomadenatif.barbariangame.R
@@ -54,7 +57,8 @@ fun HomeScreen(
 
     val uiState = viewModel.uiState.value
     var showCreateDialog by remember { mutableStateOf(false) }
-
+    var fightDialog by remember { mutableStateOf(false) }
+    var fightDialogKey by remember { mutableStateOf(0) } // rendre le viewmodel fight unique
 
     LaunchedEffect(Unit) {
         if (!updateAvatarCache(context)) {
@@ -68,7 +72,7 @@ fun HomeScreen(
     if (showCreateDialog) {
         CreateBarbarianDialog(
             availableAvatarIds = listOf(1, 2, 3, 4, 5),
-            onDismiss = { showCreateDialog = false },
+            onDismiss = {     showCreateDialog = false },
             onConfirm = { name, avatarId ->
                 viewModel.createBarbarian(
                     name = name,
@@ -78,6 +82,19 @@ fun HomeScreen(
                     }
                 )
             }
+        )
+    }
+
+    if (fightDialog) {
+        CreateFightDialog(
+            onDismiss = { fightDialog = false },
+            onSuccess = {
+                fightDialog = false
+                viewModel.loadBarbarian()
+            },
+            context = context,
+            barbarian = uiState.barbare!!,
+            fightDialogKey = fightDialogKey
         )
     }
 
@@ -232,7 +249,32 @@ fun HomeScreen(
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
+                        // stats update button
+                        Button(
+                            onClick = {
+                                // TODO: mise à jour stats (grisé par défaut)
+                                //viewModel.updateStats(statform)
+                            },
+                            content = {
+                                Text("mettre à jour les stats")
+                            },
+                            modifier = Modifier.padding(8.dp)
+                        )
+
                     }
+
+                    // Fight button
+                    Button(
+                        onClick = {
+                            fightDialogKey++
+                            fightDialog = true
+                        },
+                        content = {
+                            Text("BAGAR !", fontWeight = FontWeight.Bold)
+                        },
+                        modifier = Modifier.padding(8.dp).fillMaxWidth().offset(y = 256.dp)
+
+                    )
                 }
             }
         }
