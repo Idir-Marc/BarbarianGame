@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import arias.devnomadenatif.barbariangame.Barbarian
 import arias.devnomadenatif.barbariangame.BarbarianBody
 import arias.devnomadenatif.barbariangame.FightOutcome
+import arias.devnomadenatif.barbariangame.SkillPointsBody
 import arias.devnomadenatif.barbariangame.Utils
 import arias.devnomadenatif.barbariangame.Utils.profile
 import kotlinx.coroutines.launch
@@ -60,6 +61,32 @@ class HomeViewModel : ViewModel() {
                     uiState.value = uiState.value.copy(
                         isLoading = false,
                         errorMessage = "Erreur lors de la création du barbare"
+                    )
+                }
+            } catch (e: Exception) {
+                uiState.value = uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = "Erreur réseau"
+                )
+            }
+        }
+    }
+
+    fun updateStats(body: SkillPointsBody) {
+        viewModelScope.launch {
+            uiState.value = uiState.value.copy(isLoading = true)
+
+            try {
+                val response = Utils.retrofitService.spendSkillPoints(body)
+
+                if (response.isSuccessful) {
+                    loadBarbarianInternal()
+                } else if (response.code() == 401) {
+                    uiState.value = uiState.value.copy(notAuthenticated = true)
+                } else {
+                    uiState.value = uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = "Erreur lors de la mise à jour des stats"
                     )
                 }
             } catch (e: Exception) {

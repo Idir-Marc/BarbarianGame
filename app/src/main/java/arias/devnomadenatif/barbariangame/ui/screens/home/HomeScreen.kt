@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import arias.devnomadenatif.barbariangame.R
+import arias.devnomadenatif.barbariangame.SkillPointsBody
 import arias.devnomadenatif.barbariangame.updateAvatarCache
 import coil3.compose.rememberAsyncImagePainter
 import java.io.File
@@ -111,170 +112,265 @@ fun HomeScreen(
                     }
                 }
             )
+        },
+        bottomBar = {
+            if (uiState.barbare != null) {
+                Button(
+                    onClick = {
+                        fightDialogKey++
+                        fightDialog = true
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                        .height(64.dp),
+                    shape = MaterialTheme.shapes.medium
+                ) {
+                    Text(
+                        "BAGAR !",
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                }
+            }
         }
+
     ) { padding ->
-
-        when {
-            uiState.isLoading -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(padding),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            }
-
-            uiState.notAuthenticated -> {
-                LaunchedEffect(Unit) {
-                    moveToLoginScreen()
-                }
-            }
-
-            uiState.barbare == null -> {
-                // Aucun barbare existant
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(padding),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text("Aucun barbare trouvé")
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Button(
-                        modifier = Modifier.fillMaxWidth(),
-                        onClick = {
-                        showCreateDialog = true
-                    }) {
-                        Text("Créer mon barbare")
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            when {
+                uiState.isLoading -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
                     }
                 }
-            }
 
-            else -> {
-                val barbarian = uiState.barbare
+                uiState.notAuthenticated -> {
+                    LaunchedEffect(Unit) {
+                        moveToLoginScreen()
+                    }
+                }
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(padding)
-                        .pointerInput(Unit) {
-                            detectHorizontalDragGestures { _, dragAmount ->
-                                when {
-                                    dragAmount > 50 -> {
-                                        // TODO: onGoToHistory()
-                                    }
-                                    dragAmount < -50 -> {
-                                        // TODO: onGoToLeaderboard()
+                uiState.barbare == null -> {
+                    // Aucun barbare existant
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Text("Aucun barbare trouvé")
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Button(
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = {
+                                showCreateDialog = true
+                            }) {
+                            Text("Créer mon barbare")
+                        }
+                    }
+                }
+
+                else -> {
+                    val barbarian = uiState.barbare
+
+                    // setup pour l'amélioration des stats
+                    var attack by remember { mutableStateOf(barbarian.attack) }
+                    var defense by remember { mutableStateOf(barbarian.defense) }
+                    var accuracy by remember { mutableStateOf(barbarian.accuracy) }
+                    var evasion by remember { mutableStateOf(barbarian.evasion) }
+
+                    val baseAttack = barbarian.attack
+                    val baseDefense = barbarian.defense
+                    val baseAccuracy = barbarian.accuracy
+                    val baseEvasion = barbarian.evasion
+
+                    val pointsUsed =
+                        (attack - baseAttack) +
+                                (defense - baseDefense) +
+                                (accuracy - baseAccuracy) +
+                                (evasion - baseEvasion)
+
+                    val pointsRemaining = barbarian.skillPoints - pointsUsed
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(padding)
+                            .pointerInput(Unit) {
+                                detectHorizontalDragGestures { _, dragAmount ->
+                                    when {
+                                        dragAmount > 50 -> {
+                                            // TODO: onGoToHistory()
+                                        }
+
+                                        dragAmount < -50 -> {
+                                            // TODO: onGoToLeaderboard()
+                                        }
                                     }
                                 }
-                            }
-                        },
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-
-                    // Barbarian header
-                    Row(
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                            },
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        //ici GPT
-                        val avatarFile = File(context.cacheDir, "avatar_${barbarian.avatarId}.png")
 
-                        val painter: Painter = if (avatarFile.exists()) {
-                            rememberAsyncImagePainter(avatarFile)
-                        } else {
-                            painterResource(id = R.drawable.avatar_default_background) // fallback si le fichier n'existe pas
-                        }
-
-                        Image(
-                            painter,
-                            contentDescription = "Avatar",
+                        // Barbarian header
+                        Row(
                             modifier = Modifier
-                                .size(80.dp)
-                                .clip(CircleShape)
-                        )
+                                .padding(16.dp)
+                                .fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            //ici GPT
+                            val avatarFile =
+                                File(context.cacheDir, "avatar_${barbarian.avatarId}.png")
 
-                        Spacer(modifier = Modifier.width(16.dp))
+                            val painter: Painter = if (avatarFile.exists()) {
+                                rememberAsyncImagePainter(avatarFile)
+                            } else {
+                                painterResource(id = R.drawable.avatar_default_background) // fallback si le fichier n'existe pas
+                            }
 
-                        Column {
-                            Text(
-                                barbarian.name,
-                                style = MaterialTheme.typography.headlineSmall
+                            Image(
+                                painter,
+                                contentDescription = "Avatar",
+                                modifier = Modifier
+                                    .size(80.dp)
+                                    .clip(CircleShape)
                             )
-                            Text(
-                                "LOVE ${barbarian.love} • EXP ${barbarian.exp}"
-                            )
+
+                            Spacer(modifier = Modifier.width(16.dp))
+
+                            Column {
+                                Text(
+                                    barbarian.name,
+                                    style = MaterialTheme.typography.headlineSmall
+                                )
+                                Text(
+                                    "LOVE ${barbarian.love} • EXP ${barbarian.exp}"
+                                )
+                            }
                         }
-                    }
 
-                    // Create new barbarian
-                    Button(
-                        onClick = {
-                            // TODO: confirm delete
-                            showCreateDialog = true
-                        },
-                        modifier = Modifier.padding(8.dp)
-                    ) {
-                        Text("Créer un nouveau barbare")
-                    }
-
-                    // Stats
-                    Card(
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(
-                                "Statistiques",
-                                style = MaterialTheme.typography.titleMedium
-                            )
-
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            Text("Points disponibles : ${barbarian.skillPoints}")
-                            Text("Attaque : ${barbarian.attack}")
-                            Text("Défense : ${barbarian.defense}")
-                            Text("Précision : ${barbarian.accuracy}")
-                            Text("Évasion : ${barbarian.evasion}")
-
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                "Formulaire d’amélioration (placeholder)",
-                                style = MaterialTheme.typography.bodySmall
-                            )
-                        }
-                        // stats update button
+                        // Create new barbarian
                         Button(
                             onClick = {
-                                // TODO: mise à jour stats (grisé par défaut)
-                                //viewModel.updateStats(statform)
-                            },
-                            content = {
-                                Text("mettre à jour les stats")
+                                // TODO: confirm delete
+                                showCreateDialog = true
                             },
                             modifier = Modifier.padding(8.dp)
+                        ) {
+                            Text("Créer un nouveau barbare")
+                        }
+
+                        // Stats
+                        Card(
+                            modifier = Modifier
+                                .padding(16.dp)
+                                .fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        "Statistiques",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Text(
+                                        "Points : $pointsRemaining",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = if (pointsRemaining > 0)
+                                            MaterialTheme.colorScheme.primary
+                                        else
+                                            MaterialTheme.colorScheme.error
+                                    )
+                                }
+
+                                Spacer(modifier = Modifier.height(8.dp))
+
+                                StatRow(
+                                    label = "Attaque",
+                                    value = attack,
+                                    canIncrement = pointsRemaining > 0,
+                                    canDecrement = attack > baseAttack,
+                                    onIncrement = { attack++ },
+                                    onDecrement = { attack-- }
+                                )
+
+                                StatRow(
+                                    label = "Défense",
+                                    value = defense,
+                                    canIncrement = pointsRemaining > 0,
+                                    canDecrement = defense > baseDefense,
+                                    onIncrement = { defense++ },
+                                    onDecrement = { defense-- }
+                                )
+
+                                StatRow(
+                                    label = "Précision",
+                                    value = accuracy,
+                                    canIncrement = pointsRemaining > 0,
+                                    canDecrement = accuracy > baseAccuracy,
+                                    onIncrement = { accuracy++ },
+                                    onDecrement = { accuracy-- }
+                                )
+
+                                StatRow(
+                                    label = "Évasion",
+                                    value = evasion,
+                                    canIncrement = pointsRemaining > 0,
+                                    canDecrement = evasion > baseEvasion,
+                                    onIncrement = { evasion++ },
+                                    onDecrement = { evasion-- }
+                                )
+
+                                Spacer(modifier = Modifier.height(8.dp))
+
+                            }
+
+                            Button(
+                                onClick = {
+                                    viewModel.updateStats(
+                                        SkillPointsBody(
+                                            attack = attack - baseAttack,
+                                            defense = defense - baseDefense,
+                                            accuracy = accuracy - baseAccuracy,
+                                            evasion = evasion - baseEvasion
+                                        )
+                                    )
+                                },
+                                enabled = pointsUsed > 0,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                            ) {
+                                Text("Confirmer l'amélioration")
+                            }
+
+                        }
+
+                        // Fight button
+                        Button(
+                            onClick = {
+                                fightDialogKey++
+                                fightDialog = true
+                            },
+                            content = {
+                                Text("BAGAR !", fontWeight = FontWeight.Bold)
+                            },
+                            modifier = Modifier.padding(8.dp).fillMaxWidth().offset(y = 256.dp)
+
                         )
-
                     }
-
-                    // Fight button
-                    Button(
-                        onClick = {
-                            fightDialogKey++
-                            fightDialog = true
-                        },
-                        content = {
-                            Text("BAGAR !", fontWeight = FontWeight.Bold)
-                        },
-                        modifier = Modifier.padding(8.dp).fillMaxWidth().offset(y = 256.dp)
-
-                    )
                 }
             }
         }

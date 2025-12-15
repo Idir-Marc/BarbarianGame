@@ -38,7 +38,7 @@ fun CreateBarbarianDialog(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // 🔹 Avatar selector (simple version)
+                // Avatar selector (simple version)
                 Row {
                     availableAvatarIds.forEach { id ->
                         FilterChip(
