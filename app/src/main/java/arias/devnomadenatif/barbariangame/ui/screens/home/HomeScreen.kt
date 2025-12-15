@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import arias.devnomadenatif.barbariangame.R
 import arias.devnomadenatif.barbariangame.SkillPointsBody
+import arias.devnomadenatif.barbariangame.ui.screens.misc.StatChip
 import arias.devnomadenatif.barbariangame.updateAvatarCache
 import coil3.compose.rememberAsyncImagePainter
 import java.io.File
@@ -97,21 +98,6 @@ fun HomeScreen(
             fightDialogKey = fightDialogKey
         )
     }
-
-    //DEBUG TODO
-    val cacheDir = context.cacheDir
-    Log.d("CACHE_DIR", "Chemin du cacheDir: ${cacheDir.absolutePath}")
-
-    val files = cacheDir.listFiles()
-    if (files.isNullOrEmpty()) {
-        Log.d("CACHE_DIR", "Le cache est vide")
-    } else {
-        Log.d("CACHE_DIR", "Fichiers dans le cache:")
-        files.forEach { file ->
-            Log.d("CACHE_DIR", "- ${file.name} (taille: ${file.length()} bytes)")
-        }
-    }
-
 
     Scaffold(
         topBar = {
@@ -312,6 +298,12 @@ fun HomeScreen(
                                 }
 
                                 Spacer(modifier = Modifier.height(8.dp))
+
+                                StatChip(
+                                    label = "PV max : ${barbarian.hpMax}",
+                                    icon = "❤\uFE0F"
+
+                                )
 
                                 StatRow(
                                     label = "Attaque",
