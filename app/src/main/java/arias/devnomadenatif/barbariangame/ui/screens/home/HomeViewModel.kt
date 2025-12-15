@@ -30,7 +30,9 @@ class HomeViewModel : ViewModel() {
                 when {
                     response.code() == 401 -> {
                         uiState.value = HomeUiState(
-                            notAuthenticated = true,
+                            //DEBUG
+                            //notAuthenticated = true,
+                            barbare = null,
                             errorMessage = "Utilisateur non authentifié"
                         )
                     }

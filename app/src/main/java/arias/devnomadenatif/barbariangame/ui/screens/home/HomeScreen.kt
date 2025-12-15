@@ -65,13 +65,15 @@ fun HomeScreen(
             onConfirm = { name, avatarId ->
                 viewModel.createBarbarian(
                     name = name,
-                    avatarId = avatarId
-                ) {
-                    showCreateDialog = false
-                }
+                    avatarId = avatarId,
+                    onSuccess = {
+                        showCreateDialog = false
+                    }
+                )
             }
         )
     }
+
 
     Scaffold(
         topBar = {
@@ -80,7 +82,7 @@ fun HomeScreen(
                 actions = {
                     TextButton(onClick = {
                         onLogout()
-                        moveToLoginScreen()
+                        //moveToLoginScreen()
                     }) {
                         Text("Logout")
                     }
