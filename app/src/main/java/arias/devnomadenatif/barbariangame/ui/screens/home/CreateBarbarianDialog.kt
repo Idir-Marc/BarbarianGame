@@ -53,6 +53,14 @@ fun CreateBarbarianDialog(
                     }
                 }
 
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    " ATTENTION : Créer un nouveau barbare supprimera l'ancien !",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+
                 error?.let {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(it, color = MaterialTheme.colorScheme.error)
