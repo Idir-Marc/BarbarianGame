@@ -207,7 +207,7 @@ suspend fun downloadToCache(
     try {
         connection.connect()
 
-        val cacheFile = File(cacheDir, "avatar_${avatarId}d.png")
+        val cacheFile = File(cacheDir, "avatar_${avatarId}.png")
 
         connection.getInputStream().use { input ->
             cacheFile.outputStream().use { output ->

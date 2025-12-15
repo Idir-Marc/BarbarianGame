@@ -56,7 +56,7 @@ data class Barbarian(
     val id: Int, val name: String, @SerialName("avatar_id") val avatarId: Int, val love: Int, val exp: Int,
     @SerialName("skill_points") val skillPoints: Int, val attack: Int, val defense: Int, val accuracy: Int,
     val evasion: Int, @SerialName("hp_max") val hpMax: Int,
-    @Serializable(with = DateSerializer::class) @SerialName("created_at") val cratedAt: Date,
+    @Serializable(with = DateSerializer::class) @SerialName("created_at") val createdAt: Date,
     @Serializable(with = DateSerializer::class) @SerialName("last_fight_at") val lastFightAt: Date
 )
 
