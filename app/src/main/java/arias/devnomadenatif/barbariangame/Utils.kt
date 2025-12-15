@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Context.MODE_PRIVATE
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -14,7 +15,9 @@ import androidx.core.content.edit
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import okhttp3.Interceptor
@@ -23,6 +26,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Response
 import retrofit2.Retrofit
 import java.io.File
+import java.io.FileNotFoundException
 import java.io.FileWriter
 import java.io.InputStreamReader
 import java.net.URL
@@ -186,19 +190,43 @@ suspend fun updateAvatarCache(appContext: Context): Boolean {
     return true
 }
 
-fun downloadToCache(uri: String, cacheDir: File, id: Int, token: String?) {
-    val connection = URL(uri).openConnection()
+suspend fun downloadToCache(
+    imagePath: String,
+    cacheDir: File,
+    avatarId: Int,
+    token: String?
+) = withContext(Dispatchers.IO) {
+
+    val fullUrl = buildAvatarUrl(imagePath)
+
+    Log.d("AVATAR_DL", "Downloading avatar: $fullUrl")
+
+    val connection = URL(fullUrl).openConnection()
+
     if (token != null) connection.addRequestProperty("Authorization", "Bearer $token")
-    connection.connect()
-    val cacheFile = File(cacheDir, "avatar_${id}.png")
-    FileWriter(cacheFile, false).use { stream ->
-        InputStreamReader(connection.getInputStream()).use { input->
-            val buf = CharArray(4096)
-            do {
-                val s = input.read(buf)
-                if (s <= 0) break
-                stream.write(buf, 0, s)
-            } while (true)
+    try {
+        connection.connect()
+
+        val cacheFile = File(cacheDir, "avatar_${avatarId}d.png")
+
+        connection.getInputStream().use { input ->
+            cacheFile.outputStream().use { output ->
+                input.copyTo(output)
+            }
         }
+    } catch (e: FileNotFoundException) {
+        Log.e("AVATAR_DL", "Avatar not found (404): $fullUrl")
+    } catch (e: Exception) {
+        Log.e("AVATAR_DL", "Avatar download error", e)
     }
 }
+
+fun buildAvatarUrl(imagePath: String): String {
+    return if (imagePath.startsWith("http")) {
+        imagePath
+    } else {
+        SITE_BASE_URL + imagePath
+    }
+}
+
+

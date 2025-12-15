@@ -59,10 +59,13 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun logout() {
-        if (!(Utils.isLoggedIn())) return
+        // old if (!(Utils.isLoggedIn())) return
         lifecycleScope.launch {
             val response = Utils.retrofitService.logout()
             if (!response.isSuccessful) {
+                if (!(Utils.isLoggedIn())) {
+                    Log.e("barbarian_game_logout", "Unable to log out: not logged in")
+                }
                 //TODO logout failure notification
                 Log.e("barbarian_game_logout", "Unable to log out: ${response.message()}")
             }
@@ -80,6 +83,7 @@ class MainActivity : ComponentActivity() {
             putString(PREF_TOKEN, token)
             putBoolean(PREF_LOGGED_IN, true)
         }
+        Utils.apiToken = token
     }
 }
 
