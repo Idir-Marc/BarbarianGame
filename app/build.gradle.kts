@@ -64,4 +64,5 @@ dependencies {
     implementation(libs.retrofit.serialization)
     implementation(libs.okhttp)
     implementation(libs.kotlin.serialization.json)
+    implementation(libs.coil)
 }
