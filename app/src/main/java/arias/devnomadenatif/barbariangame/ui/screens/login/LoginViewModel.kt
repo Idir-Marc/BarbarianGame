@@ -43,6 +43,7 @@ class LoginViewModel : ViewModel() {
                         // 200 : Authentufication réussie
                         uiState = LoginUiState()
                         tokenConsumer(response.body()!!.token)
+                        Utils.populateProfile(username = username, pwd = password)
                         onSuccess()
                     }
 

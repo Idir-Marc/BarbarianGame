@@ -13,10 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.TaskStackBuilder
 import androidx.core.content.edit
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -27,16 +24,17 @@ import okhttp3.Response
 import retrofit2.Retrofit
 import java.io.File
 import java.io.FileNotFoundException
-import java.io.FileWriter
-import java.io.InputStreamReader
 import java.net.URL
 
 object Utils {
     lateinit var retrofitService : ApiService
+        private set
     lateinit var apiUriSuffix : String
     lateinit var apiUserAgent : String
     var apiToken: String? = null
     var profile: UserProfile? = null
+        private set
+    private var profileMod: Boolean = false
     private var initialized: Boolean = false
 
     fun isLoggedIn() = apiToken != null
@@ -77,7 +75,54 @@ object Utils {
         initialized = true
     }
 
+    fun populateProfile(
+        barbarianName: String? = null, username: String? = null, pwd: String? = null, level: Int? = null,
+        exp: Int? = null, lastKnownFight: Int? = null, lastKnownFightTime: Long? = null
+    ) {
+        var p = this.profile
+        if (p == null) {
+            this.profile = UserProfile(
+                barbarianName, username?:return, pwd?:return, level?:1, exp?:0, lastKnownFight?:0, lastKnownFightTime?:0)
+            this.profileMod = true
+            return
+        }
+        var mod = false
+        if (barbarianName != null && barbarianName != p.barbarianName) {
+            mod = true
+            p = p.copy(barbarianName = barbarianName)
+        }
+        if (username != null && username != p.username) {
+            mod = true
+            p = p.copy(username = username)
+        }
+        if (pwd != null && pwd != p.pwd) {
+            mod = true
+            p = p.copy(pwd = pwd)
+        }
+        if (level != null && level != p.level) {
+            mod = true
+            p = p.copy(level = level)
+        }
+        if (exp != null && exp != p.exp) {
+            mod = true
+            p = p.copy(exp = exp)
+        }
+        if (lastKnownFight != null && lastKnownFight != p.lastKnownFight) {
+            mod = true
+            p = p.copy(lastKnownFight = lastKnownFight)
+        }
+        if (lastKnownFightTime != null && lastKnownFightTime != p.lastKnownFightTime) {
+            mod = true
+            p = p.copy(lastKnownFightTime = lastKnownFightTime)
+        }
+        if (mod) {
+            this.profileMod = true
+            this.profile = p
+        }
+    }
+
     fun updateProfile(appContext: Context) {
+        if (!profileMod) return
         appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
             putString(PREF_PROFILE, Json.encodeToString(profile))
         }
@@ -85,9 +130,12 @@ object Utils {
 
     fun invalidateToken(appContext: Context) {
         apiToken = null
+        profile = null
+        profileMod = false
         appContext.getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE).edit {
             putBoolean(PREF_LOGGED_IN, false)
             remove(PREF_TOKEN)
+            remove(PREF_PROFILE)
         }
     }
 
@@ -214,7 +262,7 @@ suspend fun downloadToCache(
                 input.copyTo(output)
             }
         }
-    } catch (e: FileNotFoundException) {
+    } catch (_: FileNotFoundException) {
         Log.e("AVATAR_DL", "Avatar not found (404): $fullUrl")
     } catch (e: Exception) {
         Log.e("AVATAR_DL", "Avatar download error", e)

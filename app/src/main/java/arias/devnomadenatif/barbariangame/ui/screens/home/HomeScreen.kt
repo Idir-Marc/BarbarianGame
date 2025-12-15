@@ -41,9 +41,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import arias.devnomadenatif.barbariangame.AuthBody
 import arias.devnomadenatif.barbariangame.R
 import arias.devnomadenatif.barbariangame.SkillPointsBody
 import arias.devnomadenatif.barbariangame.ui.screens.misc.StatChip
+import arias.devnomadenatif.barbariangame.Utils
 import arias.devnomadenatif.barbariangame.updateAvatarCache
 import coil3.compose.rememberAsyncImagePainter
 import java.io.File
@@ -54,6 +56,7 @@ fun HomeScreen(
     onLogout: () -> Unit,
     moveToLoginScreen: () -> Unit,
     context: Context,
+    tokenConsumer: (String) -> Unit,
     viewModel: HomeViewModel = viewModel()
 ) {
 
@@ -155,11 +158,21 @@ fun HomeScreen(
 
                 uiState.notAuthenticated -> {
                     LaunchedEffect(Unit) {
+                        Utils.profile?.also { profile -> profile.username.also { username -> profile.pwd.also {pwd ->
+                            val r = Utils.retrofitService.login(AuthBody(username, pwd))
+                            if (r.isSuccessful) {
+                                r.body()?.also {
+                                    tokenConsumer(it.token)
+                                    return@LaunchedEffect
+                                }
+                            }
+                        }} }
                         moveToLoginScreen()
                     }
                 }
 
                 uiState.barbare == null -> {
+                    Utils.updateProfile(context) // record login if need be
                     // Aucun barbare existant
                     Column(
                         modifier = Modifier
@@ -182,6 +195,10 @@ fun HomeScreen(
 
                 else -> {
                     val barbarian = uiState.barbare
+
+                    Utils.populateProfile(barbarianName = barbarian.name, level = barbarian.love, exp = barbarian.exp)
+                    //TODO fetch fights list, acquire number of fights since idle (and possibly cache them?)
+                    Utils.updateProfile(context)
 
                     // setup pour l'amélioration des stats
                     var attack by remember { mutableStateOf(barbarian.attack) }

@@ -29,7 +29,6 @@ class HomeViewModel : ViewModel() {
     fun loadBarbarian() {
         viewModelScope.launch {
             uiState.value = uiState.value.copy(isLoading = true)
-            Log.d("barbarian_game", "PREMIER")
 
             try {
                 loadBarbarianInternal()
@@ -100,13 +99,10 @@ class HomeViewModel : ViewModel() {
 
     suspend fun loadBarbarianInternal(){
         try {
-            Log.d("barbarian_game", "DEUXIEME")
             val response = Utils.retrofitService.getMyBarbarian()
-            Log.d("barbarian_game", response.toString())
 
             when {
                 response.code() == 401 -> {
-                    Log.d("barbarian_game", "TROISIEME")
                     uiState.value = HomeUiState(
                         //DEBUG
                         //notAuthenticated = true,
@@ -116,19 +112,13 @@ class HomeViewModel : ViewModel() {
                 }
 
                 response.isSuccessful -> {
-                    Log.d("barbarian_game", "SUCCES")
                     val barbare = response.body()
 
-                    Log.d("barbarian_game", "barbare : $barbare")
-
-
                     if (barbare == null) {
-                        Log.d("barbarian_game", "BARBARE NULL")
                         uiState.value = HomeUiState(
                             errorMessage = "Aucun barbare trouvé"
                         )
                     } else {
-                        Log.d("barbarian_game", "BARBARE NON NULL")
                         uiState.value = HomeUiState(
                             barbare = barbare
                         )
