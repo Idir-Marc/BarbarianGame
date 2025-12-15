@@ -33,11 +33,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import arias.devnomadenatif.barbariangame.R
 import arias.devnomadenatif.barbariangame.updateAvatarCache
+import coil3.compose.rememberAsyncImagePainter
+import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -161,14 +165,17 @@ fun HomeScreen(
                             .fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        //ici GPT
+                        val avatarFile = File(context.cacheDir, "avatar_${barbarian.avatarId}.png")
+
+                        val painter: Painter = if (avatarFile.exists()) {
+                            rememberAsyncImagePainter(avatarFile)
+                        } else {
+                            painterResource(id = R.drawable.avatar_default_background) // fallback si le fichier n'existe pas
+                        }
+
                         Image(
-                            painter = painterResource(
-                                id = context.resources.getIdentifier(
-                                    "avatar_${barbarian.avatarId}",
-                                    "drawable",
-                                    context.packageName
-                                )
-                            ),
+                            painter,
                             contentDescription = "Avatar",
                             modifier = Modifier
                                 .size(80.dp)

@@ -16,6 +16,9 @@ class BackgroundPeriodicWorker(appContext: Context, params: WorkerParameters) : 
         }
         val barbarian = response.body() ?: return Result.retry()
         Utils.profile?.also { profile ->
+            if (barbarian.lastFightAt==null){
+                return@also
+            }
             if (barbarian.lastFightAt.time > profile.lastKnownFightTime) {
                 val battles = battlesCount(profile)
                 when (battles) {

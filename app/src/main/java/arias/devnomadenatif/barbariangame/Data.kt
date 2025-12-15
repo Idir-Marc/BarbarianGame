@@ -12,7 +12,7 @@ import java.util.Date
 @OptIn(ExperimentalSerializationApi::class)
 @Serializer(forClass = Date::class)
 object DateSerializer {
-    private val format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'"
+    private val format = SimpleDateFormat("yyyy-MM-dd HH:mm:ss"
     )
 
     override fun deserialize(decoder: Decoder): Date = format.parse(decoder.decodeString())?:Date()
@@ -57,7 +57,7 @@ data class Barbarian(
     @SerialName("skill_points") val skillPoints: Int, val attack: Int, val defense: Int, val accuracy: Int,
     val evasion: Int, @SerialName("hp_max") val hpMax: Int,
     @Serializable(with = DateSerializer::class) @SerialName("created_at") val createdAt: Date,
-    @Serializable(with = DateSerializer::class) @SerialName("last_fight_at") val lastFightAt: Date
+    @Serializable(with = DateSerializer::class) @SerialName("last_fight_at") val lastFightAt: Date?
 )
 
 @Serializable

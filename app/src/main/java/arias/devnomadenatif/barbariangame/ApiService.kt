@@ -18,7 +18,7 @@ interface ApiService {
     suspend fun getBarbarian(@Query("id") id: Int): Response<Barbarian>
 
     @GET("get_my_barbarian")
-    suspend fun getMyBarbarian(): Response<Barbarian>
+    suspend fun getMyBarbarian(): Response<Barbarian?>
 
     @GET("leaderboard")
     suspend fun getLeaderboard(): Response<List<Barbarian>>
