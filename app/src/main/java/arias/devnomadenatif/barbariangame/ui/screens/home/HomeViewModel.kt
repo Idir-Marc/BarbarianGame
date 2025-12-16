@@ -1,23 +1,16 @@
 package arias.devnomadenatif.barbariangame.ui.screens.home
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import arias.devnomadenatif.barbariangame.Barbarian
-import arias.devnomadenatif.barbariangame.BarbarianBody
-import arias.devnomadenatif.barbariangame.FightOutcome
-import arias.devnomadenatif.barbariangame.SkillPointsBody
-import arias.devnomadenatif.barbariangame.Utils
-import arias.devnomadenatif.barbariangame.Utils.profile
+import arias.devnomadenatif.barbariangame.*
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonObject
 import retrofit2.HttpException
 
 data class HomeUiState(
     val isLoading: Boolean = false,
     val barbare: Barbarian? = null,
-    val errorMessage: String? = null, //TODO figure out how to convert to res id and effectively pass format arg*s*
+    val errorMessage: Int? = null, //TODO figure out how to convert to res id and effectively pass format arg*s*
+    val errArg: String? = null,
     val notAuthenticated: Boolean = false
 )
 
@@ -59,13 +52,15 @@ class HomeViewModel : ViewModel() {
                 } else {
                     uiState.value = uiState.value.copy(
                         isLoading = false,
-                        errorMessage = "Erreur lors de la création du barbare"
+                        errArg = null,
+                        errorMessage = R.string.error_home_barbariab_creation
                     )
                 }
             } catch (e: Exception) {
                 uiState.value = uiState.value.copy(
                     isLoading = false,
-                    errorMessage = "Erreur réseau"
+                    errArg = null,
+                    errorMessage = R.string.network_error
                 )
             }
         }
@@ -85,13 +80,15 @@ class HomeViewModel : ViewModel() {
                 } else {
                     uiState.value = uiState.value.copy(
                         isLoading = false,
-                        errorMessage = "Erreur lors de la mise à jour des stats"
+                        errArg = null,
+                        errorMessage = R.string.error_home_stats_update
                     )
                 }
             } catch (e: Exception) {
                 uiState.value = uiState.value.copy(
                     isLoading = false,
-                    errorMessage = "Erreur réseau"
+                    errArg = null,
+                    errorMessage = R.string.network_error
                 )
             }
         }
@@ -104,10 +101,9 @@ class HomeViewModel : ViewModel() {
             when {
                 response.code() == 401 -> {
                     uiState.value = HomeUiState(
-                        //DEBUG
-                        //notAuthenticated = true,
                         barbare = null,
-                        errorMessage = "Utilisateur non authentifié"
+                        errArg = null,
+                        errorMessage = R.string.error_not_authentified
                     )
                 }
 
@@ -116,7 +112,8 @@ class HomeViewModel : ViewModel() {
 
                     if (barbare == null) {
                         uiState.value = HomeUiState(
-                            errorMessage = "Aucun barbare trouvé"
+                            errArg = null,
+                            errorMessage = R.string.missing_barbarian
                         )
                     } else {
                         uiState.value = HomeUiState(
@@ -127,13 +124,15 @@ class HomeViewModel : ViewModel() {
 
                 else -> {
                     uiState.value = HomeUiState(
-                        errorMessage = "Erreur serveur (${response.code()})"
+                        errArg = "${response.code()}",
+                        errorMessage = R.string.error_server
                     )
                 }
             }
         } catch (e: Exception) {
             uiState.value = HomeUiState(
-                errorMessage = "Erreur réseau"
+                errArg = null,
+                errorMessage = R.string.network_error
             )
         }
     }

@@ -37,4 +37,9 @@
     <string name="signup">Sign up</string>
     <string name="confirm_password">Confirm password</string>
     <string name="create_account">Create account</string>
+    <string name="error_home_barbariab_creation">An error ocurred trying to create the barbarian</string>
+    <string name="network_error">Network error</string>
+    <string name="error_home_stats_update">An error ocurred trying to update stats</string>
+    <string name="error_not_authentified">User not authentified</string>
+    <string name="error_server">Server error (%1$s)</string>
 </resources>

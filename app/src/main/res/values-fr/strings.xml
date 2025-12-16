@@ -37,4 +37,8 @@
     <string name="signup">Inscription</string>
     <string name="confirm_password">Confirmer le mot de passe</string>
     <string name="create_account">Créer le compte</string>
+    <string name="error_home_barbariab_creation">Erreur lors de la création du barbare</string>
+    <string name="network_error">Erreur réseau</string>
+    <string name="error_home_stats_update">Erreur lors de la mise à jour des stats</string>
+    <string name="error_not_authentified">Utilisateur non authentifié</string>
 </resources>
