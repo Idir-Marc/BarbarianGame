@@ -395,7 +395,7 @@ fun HomeScreen(
                             content = {
                                 Text(stringResource(R.string.button_fight), fontWeight = FontWeight.Bold)
                             },
-                            modifier = Modifier.padding(8.dp).fillMaxWidth().offset(y = 256.dp)
+                            modifier = Modifier.padding(8.dp).fillMaxWidth()
 
                         )
                     }
