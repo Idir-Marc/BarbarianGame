@@ -42,4 +42,6 @@
     <string name="error_home_stats_update">An error ocurred trying to update stats</string>
     <string name="error_not_authentified">User not authentified</string>
     <string name="error_server">Server error (%1$s)</string>
+    <string name="leaderboard_title">Leaderboard</string>
+    <string name="back">Back</string>
 </resources>

@@ -41,4 +41,7 @@
     <string name="network_error">Erreur réseau</string>
     <string name="error_home_stats_update">Erreur lors de la mise à jour des stats</string>
     <string name="error_not_authentified">Utilisateur non authentifié</string>
+    <string name="error_server">Erreur serveur (%1$s)</string>
+    <string name="leaderboard_title">Classsement</string>
+    <string name="back">Retour</string>
 </resources>

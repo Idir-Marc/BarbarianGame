@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -42,10 +43,10 @@ fun LeaderboardScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Classement") },
+                title = { Text(stringResource(R.string.leaderboard_title)) },
                 navigationIcon = {
                     TextButton(onClick = onBack) {
-                        Text("Retour")
+                        Text(stringResource(R.string.back))
                     }
                 }
             )
@@ -69,7 +70,7 @@ fun LeaderboardScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(uiState.errorMessage!!)
+                    Text(uiState.errorMessage)
                 }
             }
 
@@ -149,7 +150,7 @@ fun PodiumItem(
 
         Text(medal, fontSize = MaterialTheme.typography.headlineMedium.fontSize)
         Text(barbarian.name, fontWeight = FontWeight.Bold)
-        Text("LOVE ${barbarian.love}")
+        Text("LOVE: ${barbarian.love}")
     }
 }
 
@@ -188,7 +189,7 @@ fun LeaderboardRow(
 
         Column(modifier = Modifier.weight(1f)) {
             Text(barbarian.name, fontWeight = FontWeight.Medium)
-            Text("LOVE ${barbarian.love} • EXP ${barbarian.exp}")
+            Text("LOVE: ${barbarian.love} • EXP: ${barbarian.exp}")
         }
     }
 }
