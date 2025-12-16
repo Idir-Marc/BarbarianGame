@@ -1,11 +1,14 @@
 package arias.devnomadenatif.barbariangame
 
 import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -155,7 +158,21 @@ object Utils {
         retrofitService = retrofit.create(ApiService::class.java)
     }
 
+    fun createNotificationChannel(appContext: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val name = appContext.getString(R.string.passive_notification_channel_id)
+            val desc = appContext.getString(R.string.passive_notification_channel_desc)
+            val importance = NotificationManager.IMPORTANCE_DEFAULT
+            val channel = NotificationChannel(APP_NAME, name, importance).apply {
+                description = desc
+            }
+            val manager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            manager.createNotificationChannel(channel)
+        }
+    }
+
     fun createOrUpdateNotification(appContext: Context, name: String, levelUp: Int?, expUp: Int?, battles: Int) {
+        createNotificationChannel(appContext)
         val str = (if (levelUp != null )
                 appContext.getString(R.string.passive_notification_with_level, name, battles, levelUp)
             else if (expUp != null)

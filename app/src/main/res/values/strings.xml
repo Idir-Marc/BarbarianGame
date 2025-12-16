@@ -44,4 +44,6 @@
     <string name="error_server">Server error (%1$s)</string>
     <string name="leaderboard_title">Leaderboard</string>
     <string name="back">Back</string>
+    <string name="passive_notification_channel_id">Idle progress</string>
+    <string name="passive_notification_channel_desc">Get notifications on idle progress while the app is closed</string>
 </resources>

@@ -44,4 +44,8 @@
     <string name="error_server">Erreur serveur (%1$s)</string>
     <string name="leaderboard_title">Classsement</string>
     <string name="back">Retour</string>
+    <string name="passive_notification_channel_id">Progrès passif</string>
+    <string name="passive_notification_channel_desc">Recevoir des notifications sur le progrès tant que l\'application
+        est close
+    </string>
 </resources>
