@@ -1,7 +1,9 @@
 package arias.devnomadenatif.barbariangame.ui.screens.leaderboard
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -12,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -77,6 +80,16 @@ fun LeaderboardScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(padding)
+                        .pointerInput(Unit) {
+                            detectHorizontalDragGestures { _, dragAmount ->
+                                when {
+                                    dragAmount < 50 -> {
+                                        onBack()
+                                    }
+                                }
+                            }
+                        },
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     if (top10.size >= 3) {
                         Podium(top10.take(3), context)
