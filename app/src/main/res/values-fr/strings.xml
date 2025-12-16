@@ -34,4 +34,7 @@
     <string name="username">Nom d\'utilisateur</string>
     <string name="password">Mot de passe</string>
     <string name="feeling_lonely">Votre barbare se sent seul et s\'ennuie</string>
+    <string name="signup">Inscription</string>
+    <string name="confirm_password">Confirmer le mot de passe</string>
+    <string name="create_account">Créer le compte</string>
 </resources>

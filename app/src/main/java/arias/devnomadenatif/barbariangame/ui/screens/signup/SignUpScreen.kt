@@ -5,9 +5,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import arias.devnomadenatif.barbariangame.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -25,10 +27,10 @@ fun SignUpScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Inscription") },
+                title = { Text(stringResource(R.string.signup)) },
                 actions = {
                     TextButton(onClick = onBackToLogin) {
-                        Text("Déjà Inscrit")
+                        Text(stringResource(R.string.login))
                     }
                 }
             )
@@ -55,7 +57,7 @@ fun SignUpScreen(
                         username = it
                         viewModel.clearError()
                     },
-                    label = { Text("Nom d'utilisateur") },
+                    label = { Text(stringResource(R.string.username)) },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -67,7 +69,7 @@ fun SignUpScreen(
                         password = it
                         viewModel.clearError()
                     },
-                    label = { Text("Mot de passe") },
+                    label = { Text(stringResource(R.string.password)) },
                     visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -80,7 +82,7 @@ fun SignUpScreen(
                         confirmPassword = it
                         viewModel.clearError()
                     },
-                    label = { Text("Confirmer le mot de passe") },
+                    label = { Text(stringResource(R.string.confirm_password)) },
                     visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -110,7 +112,7 @@ fun SignUpScreen(
                             strokeWidth = 2.dp
                         )
                     } else {
-                        Text("Créer le compte")
+                        Text(stringResource(R.string.create_account))
                     }
                 }
 
