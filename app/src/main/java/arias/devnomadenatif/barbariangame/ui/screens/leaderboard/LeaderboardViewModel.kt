@@ -24,17 +24,13 @@ class LeaderboardViewModel : ViewModel() {
             uiState.value = uiState.value.copy(isLoading = true)
 
             try {
-                Log.d("barbarian_game", "Leaderboard: Loading")
                 val response = Utils.retrofitService.getLeaderboard()
-                Log.d("barbarian_game", "Leaderboard: $response")
 
                 if (response.isSuccessful) {
-                    Log.d("barbarian_game", "Leaderboard: Success")
                     uiState.value = uiState.value.copy(
                         isLoading = false,
                         barbarians = response.body()?.take(10) ?: emptyList()
                     )
-                    Log.d("barbarian_game", "Leaderboard: ${uiState.value.barbarians}")
                 } else {
                     uiState.value = uiState.value.copy(
                         isLoading = false,
