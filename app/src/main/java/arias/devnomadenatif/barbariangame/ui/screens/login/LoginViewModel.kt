@@ -40,7 +40,7 @@ class LoginViewModel : ViewModel() {
 
                 when {
                     response.isSuccessful -> {
-                        // 200 : Authentufication réussie
+                        // 200 : Authentification réussie
                         uiState = LoginUiState()
                         tokenConsumer(response.body()!!.token)
                         Utils.populateProfile(username = username, pwd = password)
@@ -67,12 +67,4 @@ class LoginViewModel : ViewModel() {
             }
         }
     }
-
-
-    fun clearError() {
-        uiState = uiState.copy(errorMessage = null)
-    }
 }
-
-
-
