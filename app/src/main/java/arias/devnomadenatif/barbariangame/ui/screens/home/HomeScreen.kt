@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -226,8 +227,8 @@ fun HomeScreen(
 
                     Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(padding)
+                            .fillMaxHeight()
+                            //.padding(padding)
                             .pointerInput(Unit) {
                                 detectHorizontalDragGestures { _, dragAmount ->
                                     when {
@@ -242,7 +243,8 @@ fun HomeScreen(
                                     }
                                 }
                             },
-                        horizontalAlignment = Alignment.CenterHorizontally
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Top
                     ) {
 
                         // Barbarian header
