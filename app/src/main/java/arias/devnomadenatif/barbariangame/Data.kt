@@ -61,6 +61,12 @@ data class Barbarian(
 )
 
 @Serializable
+data class SmallBarbarian(
+    val id: Int, val name: String, @SerialName("avatar_id") val avatarId: Int, val love: Int, val exp: Int,
+    val attack: Int, val defense: Int, val accuracy: Int, val evasion: Int
+)
+
+@Serializable
 data class FightOutcome(
     val opponent: Barbarian, @SerialName("winner_id") val winnerId: Int,
     @SerialName("exp_gain") val expGain: Int, val log: FightLog
