@@ -7,6 +7,8 @@ import android.content.Context.MODE_PRIVATE
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.util.Log
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -279,4 +281,11 @@ fun buildAvatarUrl(imagePath: String): String {
     }
 }
 
-
+@Composable
+fun translateWithOptionalArg(resId: Int, args: Array<String?>): String {
+    if (args.isEmpty() || args.any { it == null }) {
+        return stringResource(resId)
+    }
+    @Suppress("UNCHECKED_CAST")
+    return stringResource(resId, formatArgs = args as Array<out Any>)
+}
