@@ -299,10 +299,11 @@ fun HomeScreen(
                             modifier = Modifier
                                 .padding(16.dp)
                                 .fillMaxWidth()
+                                .weight(1f)
                         ) {
                             Column(
                                 modifier = Modifier.padding(16.dp)
-                                .verticalScroll(rememberScrollState())
+                                //.verticalScroll(rememberScrollState())
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -366,9 +367,6 @@ fun HomeScreen(
                                     onIncrement = { evasion++ },
                                     onDecrement = { evasion-- }
                                 )
-
-                                Spacer(modifier = Modifier.height(8.dp))
-
                             }
 
                             Button(
