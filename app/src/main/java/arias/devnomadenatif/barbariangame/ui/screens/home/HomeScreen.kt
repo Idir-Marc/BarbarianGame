@@ -181,7 +181,7 @@ fun HomeScreen(
                     // Aucun barbare existant
                     Column(
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
                             .padding(padding),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
@@ -226,7 +226,7 @@ fun HomeScreen(
 
                     Column(
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
                             .padding(padding)
                             .pointerInput(Unit) {
                                 detectHorizontalDragGestures { _, dragAmount ->
