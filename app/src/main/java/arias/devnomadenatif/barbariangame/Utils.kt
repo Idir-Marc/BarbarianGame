@@ -158,6 +158,8 @@ object Utils {
                 appContext.getString(R.string.passive_notification_with_level, name, battles, levelUp)
             else if (expUp != null)
                 appContext.getString(R.string.passive_notification_no_level, name, battles, expUp)
+            else if (battles == 0)
+                appContext.getString(R.string.feeling_lonely)
             else
                 appContext.getString(R.string.passive_notification_no_exp, name, battles))
         val builder = NotificationCompat.Builder(appContext, APP_NAME)

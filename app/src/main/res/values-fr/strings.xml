@@ -33,4 +33,5 @@
     <string name="register">S\'inscrire</string>
     <string name="username">Nom d\'utilisateur</string>
     <string name="password">Mot de passe</string>
+    <string name="feeling_lonely">Votre barbare se sent seul et s\'ennuie</string>
 </resources>

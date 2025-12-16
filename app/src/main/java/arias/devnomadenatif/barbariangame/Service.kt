@@ -30,6 +30,8 @@ class BackgroundPeriodicWorker(appContext: Context, params: WorkerParameters) : 
                 val lvlUp = if (barbarian.love > profile.level) barbarian.love - profile.level else null
                 val expUp = if (barbarian.exp > profile.exp) barbarian.exp - profile.exp else null
                 Utils.createOrUpdateNotification(applicationContext, barbarian.name, lvlUp, expUp, battles)
+            } else {
+                Utils.createOrUpdateNotification(applicationContext, barbarian.name, null, null, 0)
             }
         }
         return Result.success()
