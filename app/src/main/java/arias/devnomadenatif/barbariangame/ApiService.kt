@@ -21,7 +21,7 @@ interface ApiService {
     suspend fun getMyBarbarian(): Response<Barbarian?>
 
     @GET("leaderboard")
-    suspend fun getLeaderboard(): Response<List<Barbarian>>
+    suspend fun getLeaderboard(): Response<List<SmallBarbarian>>
 
     @POST("register")
     // the server returns no JSON body; use Void so the kotlinx converter isn't required to serialize Void
