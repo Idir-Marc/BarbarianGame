@@ -90,11 +90,19 @@ In all circumstances, winning a fight provides more exp than losing it.
 
 The player can view a leaderboard of the best `10` barbarians, by level and experience.
 
+Accessing the leaderboard can be done by swiping right from the home screen.
+
+Swiping left from the leaderboard leads back to the home screen.
+
 ### Battle history
 
 The player can, at all time, view a history of their barbarian's battles.
 
 This history includes battles initiated by other players.
+
+Accessing the battle history can be done by swiping left from the home screen.
+
+Swiping right from the battle history leads back to the home screen.
 
 ### Notifications
 
