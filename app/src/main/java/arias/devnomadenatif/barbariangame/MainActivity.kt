@@ -23,6 +23,7 @@ import androidx.core.content.edit
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Utils.clearNotification(this)
         WorkManager.getInstance(this)
             .cancelUniqueWork(WORK_NAME)
         Utils.load(this)

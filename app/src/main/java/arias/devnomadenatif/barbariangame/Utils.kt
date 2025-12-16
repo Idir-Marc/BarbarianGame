@@ -172,7 +172,7 @@ object Utils {
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setContentIntent(TaskStackBuilder.create(appContext).run {
                 addNextIntent(Intent(appContext, MainActivity::class.java))
-                getPendingIntent(0, PendingIntent.FLAG_UPDATE_CURRENT)
+                getPendingIntent(0, PendingIntent.FLAG_IMMUTABLE)
             })
             .setAutoCancel(true)
         with (NotificationManagerCompat.from(appContext)) {
@@ -182,6 +182,10 @@ object Utils {
             // we shouldn't need any different notification ID ; will automatically replace any existing notification
             notify(0, builder.build())
         }
+    }
+
+    fun clearNotification(appContext: Context) {
+        NotificationManagerCompat.from(appContext).cancel(0)
     }
 
     class UserAgentInterceptor : Interceptor {
