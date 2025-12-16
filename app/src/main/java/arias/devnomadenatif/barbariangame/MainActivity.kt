@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
             WorkManager.getInstance(this)
                 .enqueueUniquePeriodicWork(
                     WORK_NAME, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
-                    PeriodicWorkRequest.Builder(BackgroundPeriodicWorker::class.java, 1, TimeUnit.HOURS)
+                    PeriodicWorkRequest.Builder(BackgroundPeriodicWorker::class.java, 1, TimeUnit.MINUTES)
                         .setConstraints(
                             Constraints.Builder().setRequiresBatteryNotLow(true).build()
                         ) // avoid consuming battery power for a game

@@ -4,5 +4,6 @@ enum class AuthScreen {
     LOGIN,
     SIGN_UP,
     HOME,
-    LEADERBOARD
+    LEADERBOARD,
+    HISTORY
 }

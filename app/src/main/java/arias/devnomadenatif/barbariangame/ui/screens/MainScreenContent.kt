@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import arias.devnomadenatif.barbariangame.Utils
+import arias.devnomadenatif.barbariangame.ui.screens.history.HistoryScreen
 import arias.devnomadenatif.barbariangame.ui.screens.home.HomeScreen
 import arias.devnomadenatif.barbariangame.ui.screens.leaderboard.LeaderboardScreen
 import arias.devnomadenatif.barbariangame.ui.screens.login.LoginScreen
@@ -69,6 +70,9 @@ fun MainScreenContent(
                     onGoToLeaderboard = {
                         currentScreen = AuthScreen.LEADERBOARD
                     },
+                    onGoToHistory = {
+                        currentScreen = AuthScreen.HISTORY
+                    },
                     context = context,
                     tokenConsumer = tokenConsumer
                 )
@@ -79,6 +83,13 @@ fun MainScreenContent(
                         currentScreen = AuthScreen.HOME
                     }
                 )
+
+                AuthScreen.HISTORY -> HistoryScreen(
+                    onBack = {
+                        currentScreen = AuthScreen.HOME
+                    }
+                )
+
                 else -> {
                     currentScreen = AuthScreen.HOME
                 }

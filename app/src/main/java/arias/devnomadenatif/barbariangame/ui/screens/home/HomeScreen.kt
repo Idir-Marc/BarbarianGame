@@ -56,6 +56,7 @@ fun HomeScreen(
     onLogout: () -> Unit,
     moveToLoginScreen: () -> Unit,
     onGoToLeaderboard: () -> Unit,
+    onGoToHistory: () -> Unit,
     context: Context,
     tokenConsumer: (String) -> Unit,
     viewModel: HomeViewModel = viewModel()
@@ -228,7 +229,7 @@ fun HomeScreen(
                                 detectHorizontalDragGestures { _, dragAmount ->
                                     when {
                                         dragAmount > 50 -> {
-                                            // TODO: onGoToHistory()
+                                            onGoToHistory()
                                         }
 
                                         dragAmount < -50 -> {
