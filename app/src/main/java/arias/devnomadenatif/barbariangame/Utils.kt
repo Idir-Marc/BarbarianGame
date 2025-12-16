@@ -220,9 +220,10 @@ object Utils {
             if (!Utils::apiUriSuffix.isInitialized) {
                 return chain.proceed(initialRequest)
             }
-            val oldUrl = initialRequest.url.toString()
+            val oldUrl = initialRequest.url.toString().split('?', limit = 2).toMutableList()
+            oldUrl[0] = "${oldUrl[0]}$apiUriSuffix"
             val request = initialRequest.newBuilder()
-                .url("$oldUrl$apiUriSuffix")
+                .url(oldUrl.joinToString("?"))
                 .build()
             return chain.proceed(request)
         }
