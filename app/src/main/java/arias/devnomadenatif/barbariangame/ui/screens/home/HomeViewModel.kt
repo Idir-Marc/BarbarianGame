@@ -17,7 +17,7 @@ import retrofit2.HttpException
 data class HomeUiState(
     val isLoading: Boolean = false,
     val barbare: Barbarian? = null,
-    val errorMessage: String? = null,
+    val errorMessage: String? = null, //TODO figure out how to convert to res id and effectively pass format arg*s*
     val notAuthenticated: Boolean = false
 )
 

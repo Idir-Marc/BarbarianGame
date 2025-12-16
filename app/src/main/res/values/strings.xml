@@ -5,4 +5,29 @@
     </string>
     <string name="passive_notification_no_level">Your barbarian %1$s has battled %2$d and won %3$d exp!</string>
     <string name="passive_notification_no_exp">Your barbarian %1$s has tried to stand its ground %2$d times!</string>
+    <string name="create_barbarian">Create a barbarian</string>
+    <string name="barbarian_name">Barbarian name</string>
+    <string name="choose_avatar">Choose an avatar</string>
+    <string name="create_avatar_warning">Warning! Creating a new barbarian will delete the old one!</string>
+    <string name="error_blank_name">Name is required</string>
+    <string name="error_choose_avatar">Please choose an avatar</string>
+    <string name="button_create">Create</string>
+    <string name="button_cancel">Cancel</string>
+    <string name="fight_summary">Fight summary</string>
+    <string name="fight_winner">WINNER: %1$s</string>
+    <string name="fight_cooldown">You have to wait %1$s seconds before starting a new fight</string>
+    <string name="fight_leave">Leave</string>
+    <string name="fight_no_opponent">No barbarian or no available opponent</string>
+    <string name="logout">Log out</string>
+    <string name="button_fight">BRAWL!</string>
+    <string name="missing_barbarian">No barbarian found</string>
+    <string name="create_new_barbarian">Create a new barbarian</string>
+    <string name="stats_title">Statistics</string>
+    <string name="available_points">Available points: %1$d</string>
+    <string name="hp_max">Max HP: %1$d</string>
+    <string name="stat_atk">Attack</string>
+    <string name="stat_def">Defense</string>
+    <string name="stat_pre">Precision</string>
+    <string name="stat_eva">Evasion</string>
+    <string name="button_confirm_stats">Confirm points allocation</string>
 </resources>

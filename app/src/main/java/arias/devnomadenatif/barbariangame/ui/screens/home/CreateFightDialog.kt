@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import arias.devnomadenatif.barbariangame.Barbarian
@@ -57,7 +58,7 @@ fun CreateFightDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Résumé du combat") },
+        title = { Text(stringResource(R.string.fight_summary)) },
         text = {
             Column {
                 when {
@@ -151,7 +152,7 @@ fun CreateFightDialog(
                             val winnerName = if (outcome.winnerId == barbarian.id) barbarian.name else opponent.name
 
                             Text(
-                                text = "GAGNANT: $winnerName",
+                                text = stringResource(R.string.fight_winner, winnerName),
                                 style = MaterialTheme.typography.titleMedium,
                                 modifier = Modifier.weight(1f)
                             )
@@ -169,7 +170,7 @@ fun CreateFightDialog(
                     }
 
                     uiState.isCooldown ->{
-                        Text("Vous devez attendre ${uiState.isCooldownSeconds} secondes avant de pouvoir relancer le combat")
+                        Text(stringResource(R.string.fight_cooldown, uiState.isCooldownSeconds))
                     }
 
                     uiState.notAuthenticated -> {
@@ -188,7 +189,7 @@ fun CreateFightDialog(
                     onSuccess()
                 }
             ){
-                Text("Quitter")
+                Text(stringResource(R.string.fight_leave))
             }
         }
     )

@@ -5,4 +5,29 @@
     </string>
     <string name="passive_notification_no_level">Votre barbare %1$s s\'est battu %2$d fois et a gagné %3$d exp!</string>
     <string name="passive_notification_no_exp">Votre barbare %1$s a défendu ses terres %2$d fois!</string>
+    <string name="create_barbarian">Créer un barbare</string>
+    <string name="barbarian_name">Nom du barbare</string>
+    <string name="choose_avatar">Choisir un avatar</string>
+    <string name="create_avatar_warning">Attention ! Créer un nouveau barbare supprimera l\'ancien !</string>
+    <string name="error_blank_name">Le nom est requis</string>
+    <string name="error_choose_avatar">Veuillez choisir un avatar</string>
+    <string name="button_create">Créer</string>
+    <string name="button_cancel">Annuler</string>
+    <string name="fight_summary">Résumé du combat</string>
+    <string name="fight_winner">GAGNANT: %1$s</string>
+    <string name="fight_cooldown">Vous devez attendre %1$s avant de lancer un nouveau combat</string>
+    <string name="fight_leave">Quitter</string>
+    <string name="fight_no_opponent">Aucun barbare ou adversaire disponible</string>
+    <string name="logout">Déconnexion</string>
+    <string name="button_fight">BAGAR !</string>
+    <string name="missing_barbarian">Aucun barbare trouvé</string>
+    <string name="create_new_barbarian">Créer un nouveau barbare</string>
+    <string name="stats_title">Statistiques</string>
+    <string name="available_points">Points disponibles: %1$d</string>
+    <string name="hp_max">PV max: %1$d</string>
+    <string name="stat_atk">Attaque</string>
+    <string name="stat_def">Défense</string>
+    <string name="stat_pre">Précision</string>
+    <string name="stat_eva">Évasion</string>
+    <string name="button_confirm_stats">Confirmer l\'allocation de points</string>
 </resources>

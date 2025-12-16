@@ -38,6 +38,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -105,13 +106,13 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Barbarian Game") },
+                title = { Text(stringResource(R.string.app_name)) },
                 actions = {
                     TextButton(onClick = {
                         onLogout()
                         //moveToLoginScreen()
                     }) {
-                        Text("Logout")
+                        Text(stringResource(R.string.logout))
                     }
                 }
             )
@@ -130,7 +131,7 @@ fun HomeScreen(
                     shape = MaterialTheme.shapes.medium
                 ) {
                     Text(
-                        "BAGAR !",
+                        stringResource(R.string.button_fight),
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.titleLarge
                     )
@@ -181,14 +182,14 @@ fun HomeScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Text("Aucun barbare trouvé")
+                        Text(stringResource(R.string.missing_barbarian))
                         Spacer(modifier = Modifier.height(16.dp))
                         Button(
                             modifier = Modifier.fillMaxWidth(),
                             onClick = {
                                 showCreateDialog = true
                             }) {
-                            Text("Créer mon barbare")
+                            Text(stringResource(R.string.create_barbarian))
                         }
                     }
                 }
@@ -285,7 +286,7 @@ fun HomeScreen(
                             },
                             modifier = Modifier.padding(8.dp)
                         ) {
-                            Text("Créer un nouveau barbare")
+                            Text(stringResource(R.string.create_new_barbarian))
                         }
 
                         // Stats
@@ -300,12 +301,12 @@ fun HomeScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        "Statistiques",
+                                        stringResource(R.string.stats_title),
                                         style = MaterialTheme.typography.titleMedium,
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
-                                        "Points : $pointsRemaining",
+                                        stringResource(R.string.available_points, pointsRemaining),
                                         style = MaterialTheme.typography.titleMedium,
                                         color = if (pointsRemaining > 0)
                                             MaterialTheme.colorScheme.primary
@@ -317,13 +318,13 @@ fun HomeScreen(
                                 Spacer(modifier = Modifier.height(8.dp))
 
                                 StatChip(
-                                    label = "PV max : ${barbarian.hpMax}",
+                                    label = stringResource(R.string.hp_max, barbarian.hpMax),
                                     icon = "❤\uFE0F"
 
                                 )
 
                                 StatRow(
-                                    label = "Attaque",
+                                    label = stringResource(R.string.stat_atk),
                                     value = attack,
                                     canIncrement = pointsRemaining > 0,
                                     canDecrement = attack > baseAttack,
@@ -332,7 +333,7 @@ fun HomeScreen(
                                 )
 
                                 StatRow(
-                                    label = "Défense",
+                                    label = stringResource(R.string.stat_def),
                                     value = defense,
                                     canIncrement = pointsRemaining > 0,
                                     canDecrement = defense > baseDefense,
@@ -341,7 +342,7 @@ fun HomeScreen(
                                 )
 
                                 StatRow(
-                                    label = "Précision",
+                                    label = stringResource(R.string.stat_pre),
                                     value = accuracy,
                                     canIncrement = pointsRemaining > 0,
                                     canDecrement = accuracy > baseAccuracy,
@@ -350,7 +351,7 @@ fun HomeScreen(
                                 )
 
                                 StatRow(
-                                    label = "Évasion",
+                                    label = stringResource(R.string.stat_eva),
                                     value = evasion,
                                     canIncrement = pointsRemaining > 0,
                                     canDecrement = evasion > baseEvasion,
@@ -376,8 +377,9 @@ fun HomeScreen(
                                 enabled = pointsUsed > 0,
                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                             ) {
-                                Text("Confirmer l'amélioration")
+                                Text(stringResource(R.string.button_confirm_stats))
                             }
+                            //TODO bouton d'annulation
 
                         }
 
@@ -388,7 +390,7 @@ fun HomeScreen(
                                 fightDialog = true
                             },
                             content = {
-                                Text("BAGAR !", fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.button_fight), fontWeight = FontWeight.Bold)
                             },
                             modifier = Modifier.padding(8.dp).fillMaxWidth().offset(y = 256.dp)
 
