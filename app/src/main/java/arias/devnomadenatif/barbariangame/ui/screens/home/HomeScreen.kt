@@ -55,6 +55,7 @@ import java.io.File
 fun HomeScreen(
     onLogout: () -> Unit,
     moveToLoginScreen: () -> Unit,
+    onGoToLeaderboard: () -> Unit,
     context: Context,
     tokenConsumer: (String) -> Unit,
     viewModel: HomeViewModel = viewModel()
@@ -231,7 +232,8 @@ fun HomeScreen(
                                         }
 
                                         dragAmount < -50 -> {
-                                            // TODO: onGoToLeaderboard()
+                                            onGoToLeaderboard()
+                                            Log.d("barbarian_game","Slider TRIGGER")
                                         }
                                     }
                                 }
