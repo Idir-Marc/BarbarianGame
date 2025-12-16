@@ -22,9 +22,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import arias.devnomadenatif.barbariangame.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,10 +42,10 @@ fun LoginScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Connexion") },
+                title = { Text(stringResource(R.string.login)) },
                 actions = {
                     TextButton(onClick = onSignUpClick) {
-                        Text("S'inscrire")
+                        Text(stringResource(R.string.register))
                     }
                 }
             )
@@ -68,7 +70,7 @@ fun LoginScreen(
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it },
-                    label = { Text("Nom d'utilisateur") },
+                    label = { Text(stringResource(R.string.username)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -78,7 +80,7 @@ fun LoginScreen(
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text("Mot de passe") },
+                    label = { Text(stringResource(R.string.password)) },
                     singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth()
@@ -97,7 +99,7 @@ fun LoginScreen(
                             onSuccess = onLoginSuccess
                         )
                 }) {
-                    Text("Se connecter")
+                    Text(stringResource(R.string.login))
                 }
 
                 loginError.value?.let {

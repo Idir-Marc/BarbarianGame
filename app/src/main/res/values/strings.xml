@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name" translatable="false">Barbarian Game</string>
-    <string name="login">Login</string>
+    <string name="login">Log in</string>
     <string name="passive_notification_with_level">Your barbarian %1$s has battled %2$d times and won %3$d levels!
     </string>
     <string name="passive_notification_no_level">Your barbarian %1$s has battled %2$d and won %3$d exp!</string>
@@ -30,4 +30,7 @@
     <string name="stat_pre">Precision</string>
     <string name="stat_eva">Evasion</string>
     <string name="button_confirm_stats">Confirm points allocation</string>
+    <string name="register">Register</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
 </resources>

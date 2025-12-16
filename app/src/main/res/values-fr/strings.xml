@@ -30,4 +30,7 @@
     <string name="stat_pre">Précision</string>
     <string name="stat_eva">Évasion</string>
     <string name="button_confirm_stats">Confirmer l\'allocation de points</string>
+    <string name="register">S\'inscrire</string>
+    <string name="username">Nom d\'utilisateur</string>
+    <string name="password">Mot de passe</string>
 </resources>
